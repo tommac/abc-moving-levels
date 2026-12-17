@@ -1,0 +1,1604 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1.05in,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Tom Maciejewski},pdftitle={Moving levels in weighted abc inequalities}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\E}{\mathbf E}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\raggedbottom
+\allowdisplaybreaks[2]
+\title[Moving levels in weighted abc inequalities]{Moving levels in weighted \texorpdfstring{$abc$}{abc} inequalities}
+\author{Tom Maciejewski}
+\date{}
+\begin{document}
+\AddToHookNext{shipout/foreground}{%
+  \put(306,-71){\makebox[0pt][c]{\href{https://certxiv.org/abs/certxiv:2612.00122v1}{%
+    \normalfont\bfseries\normalsize Published in certXiv.org\enspace
+    \normalfont\normalsize certxiv:2612.00122v1}}}}
+\begin{abstract}
+We construct primitive triples $a+b=c$ with large errors in
+weighted radical estimates at every integer level $m\ge M$.
+For fixed $0<\kappa<1$ and $0<\nu<5/16$, each sufficiently
+large $M$ and every $X\ge M^2$, at least
+$X^\nu\exp((1-\kappa-o(1))M/\log M)$ triples with
+$X\le\log(2c)<4X$ have full residue error at least
+$3\log X+(6\kappa-o(1))M/\log M$. When $X/M^2$ tends to
+infinity we may require $\log c$ to lie between $X$ and
+$(1+o(1))X$. The proof combines entropy estimates, multiplication
+on cubic twists and a count of shifted primes. A second application
+gives common indices in elliptic divisibility sequences. For
+each fixed $0<\lambda<5/8$ and all large $N$, we find at least
+$N^\lambda$ indices in $[N,(1+o(1))N]$. At each such index
+a square of size $N^{2-o(1)}$ divides the denominator terms
+for all nontorsion rational points on all elliptic curves over
+the rationals with complex multiplication and conductor at
+most $(\log N)^2$. We also give a uniform result for Frey curves.
+These are lower bounds and leave the ordinary $abc$ conjecture open.
+\end{abstract}
+\maketitle
+
+
+\section{Statement and context}
+For coprime positive integers $a,b$ with $a+b=c$ put $L=\log c$ and
+\[
+ H=h\left(\frac{256(a^2+ab+b^2)^3}{(abc)^2}\right),
+ \qquad h(u/v)=\log\max\{|u|,|v|\}
+\]
+for a fraction in lowest terms. All logarithms are natural. We use
+\begin{equation}\label{height}
+                    6L-\log256\le H\le 6L+\log256.
+\end{equation}
+Indeed, $a^2+ab+b^2=c^2-ab$ lies between $3c^2/4$ and $c^2$ and is coprime to $abc$. Cancellation removes a factor of at most $256$.
+
+Following \cite{Endpoint,Rank}, for each integer $m\ge4$ put $\beta_m=1-3/m$ and $A_m=6/\beta_m$.
+For a positive integer $N$ let
+\begin{align*}
+ R_m(N)&=\sum_{p\mid N,\ p\nmid 2m}
+ \left(\left\lceil\frac{v_p(N)}m\right\rceil-\frac{v_p(N)}m\right)\log p,\\
+ G_m(N)&=\sum_{p\mid N,\ p\nmid 2m}
+ \left(1-\frac{\gcd(v_p(N),m)}m\right)\log p.
+\end{align*}
+Write $E_m(W)=H-A_mW_m(abc)$ for either cost. All lower bounds below hold unconditionally, even if the sums include the primes dividing $2m$. We use $R_m^+$ for the full residue sum and $G_m^+$ for the full gcd sum.
+Our main result, Theorem~\ref{shell}, allows the target logarithmic
+height and the lower cutoff on the level to vary independently
+subject to $X\ge M^2$. Theorem~\ref{eds} applies the same integers
+to elliptic divisibility sequences. Corollary~\ref{torsionfree} and
+Theorem~\ref{two} allow the curve to vary. We first develop the counting
+estimates for the initial triples. In particular, Theorem~\ref{main}
+controls the largest prime exponent of the reduced pair $bc$ at
+its own height, a constraint we do not impose on the final
+triples in Theorem~\ref{shell}.
+
+\begin{theorem}\label{main}
+Take any row of the table
+\[
+\begin{array}{c|c|c|c}
+ C & \alpha & \gamma & 6\gamma \\ \hline
+ 3.88 & 3/4 & 0.0003 & 0.0018 \\
+ 3.9  & 3/4 & 0.004  & 0.024 \\
+ 4    & 3/4 & 0.022  & 0.132 \\
+ 7    & 1   & 0.297  & 1.782
+\end{array}
+\]
+For each sufficiently large integer $M$ at least
+$\exp(\gamma M/\log M)$ distinct primitive triples have
+$(\alpha-o(1))M\le L\le(\alpha/2+o(1))M^2$ and satisfy
+\begin{equation}\label{mainbound}
+ E_m(R)\ge(6\gamma-o(1))\frac M{\log M}
+ \qquad\text{for all integers }m\ge C\sqrt L.
+\end{equation}
+The error terms tend to zero uniformly in the indicated triples and levels.
+\end{theorem}
+
+Since $\sqrt L/\log L$ increases for $L>e^2$, the right side of
+\eqref{mainbound} is at least
+$(12\gamma\sqrt{2/\alpha}-o(1))\sqrt L/\log L$.
+For any integer-valued rule $m(c)\ge3.88\sqrt{\log c}$ eventually,
+the limsup of $E_{m(c)}(R)/\log\log c$ over primitive triples is infinite.
+
+\begin{theorem}\label{tail}
+Let $0<\kappa<1$ be fixed. For each sufficiently large integer $M$, the following statements hold, with potentially different triples in the two parts.
+\begin{enumerate}
+\item At least $\exp((1-\kappa-o(1))M/\log M)$ triples with $L\le(1/6+o(1))M^2$ satisfy, for every $m\ge M$,
+\[
+            E_m(R)\ge(6\kappa-o(1))M/\log M .
+\]
+\item At least $\exp((e(1-\kappa)-o(1))M/(\log M)^2)$ triples with $L\le (e/4+o(1))M^2/(\log M)^2$ satisfy, for every $m\ge M$,
+\[
+            E_m(G)\ge(3e(2\kappa-1)-o(1))M/(\log M)^2 .
+\]
+The last bound is useful for $\kappa>1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{constant}
+For either cost $W$, suppose a fixed finite $D$ and constants $C_m(W)$ satisfy
+\[
+ H\le A_m W_m(abc)+D\log\log c+C_m(W)
+\]
+for all primitive triples at the levels under consideration. Along any unbounded set of such levels we have the corresponding necessary condition
+\[
+ \liminf_{m\to\infty}\frac{C_m(R)\log m}m\ge6,
+ \qquad
+ \liminf_{m\to\infty}\frac{C_m(G)(\log m)^2}m\ge3e.
+\]
+\end{corollary}
+\begin{proof}
+Put $M=m$ in Theorem~\ref{tail}. The displayed height bounds give $|\log\log c|=O(\log M)$, since $c\ge2$. Take the lower limit first, and then let $\kappa$ increase to one.
+\end{proof}
+
+\subsection*{Small values after a height perturbation}
+Write $B=\max(a,b)$ and let $\Phi_m(N)$ be the least positive integer $u$ such that $Nu$ is an $m$th power. Then
+\[
+ \mathcal H_m(a,b)=\Phi_m(abc)^{1/m}B^{3/m-1},\qquad
+ \log\mathcal H_m(a,b)=R_m^+(abc)-\beta_m\log B .
+\]
+The product of the separate power corrections equals $\Phi_m(abc)$ by coprimality. This is the height expression in Nasserden and Xiao \cite[preprint, \S6.2, (6.19)]{NX}. The next statement concerns its dependence on the level.
+
+\begin{theorem}\label{perturb}
+For fixed $t\ge0$ define $\lambda>0$ and $\alpha$ by
+\[
+ \int_0^1\frac{du}{\lambda+tu(1-u)}=1,\qquad
+ \log\alpha=\lambda-1-\int_0^1\log(\lambda+tu(1-u))\,du.
+\]
+Then $\alpha\ge e^{-t/6}$, with $\alpha\sim e/t$ as $t\to\infty$, and
+\[
+ \limsup_{m\to\infty}\frac{\log m}{m}
+ \log\inf_{a,b}\left(\mathcal H_m(a,b)B^{t/(m\log m)}\right)
+ \le-\alpha,
+\]
+where the infimum ranges over coprime positive $a,b$, and $\log0=-\infty$. More precisely, for each fixed $0<\eta<1$ and all sufficiently large $m$, at least $\exp((\eta\alpha-o(1))m/\log m)$ triples satisfy
+\[
+ \log\left(\mathcal H_m(a,b)B^{t/(m\log m)}\right)
+ \le -\big((1-\eta)\alpha-o(1)\big)m/\log m .
+\]
+\end{theorem}
+
+The next result gives a single family of triples for an entire
+range of levels. We write $\alpha(t)$ for the function just defined.
+
+\begin{theorem}[Varying perturbations]\label{joint}
+Let the integer $M\to\infty$ and let $\delta=\delta(M)\ge0$
+tend to zero at any rate. For $\delta>0$ let $S>1$ solve
+$S\log S=1/\delta$, and put $S=\infty$ if $\delta=0$. Define
+\[
+       Y_* = M\alpha(M/S),\qquad A_* = Y_*/\log Y_* .
+\]
+For each fixed $0<\eta<1$ there are at least
+$\exp((\eta-o(1))A_*)$ distinct primitive triples satisfying
+\[
+   \log\left(\mathcal H_m(a,b) B^\delta\right)
+    \le -(1-\eta-o(1)) A_* \qquad \text{for every integer }m\ge M.
+\]
+In particular $A_*\sim M/\log M$ when $M/S\to0$, whereas
+$A_*\sim e/(\delta\log^2(1/\delta))$ when $M/S\to\infty$.
+\end{theorem}
+
+\subsection*{Prescribing the logarithmic height}
+The next theorem separates the level $M$ from the target height $X$.
+The factor $X^\nu$ counts choices of the elliptic multiplier. The
+exponential factor counts initial triples. Keeping both requires a
+bound on collisions between different initial triples and different
+multipliers.
+
+\begin{theorem}[Simultaneous bounds in height intervals]\label{shell}
+Fix $0<\kappa<1$ and $0<\nu<5/16$. For each sufficiently large
+integer $M$ and every real $X\ge M^2$, put $s=\log X$. In the interval
+\[
+                        X\le\log(2c)<4X
+\]
+the following two estimates hold, possibly for different families.
+\begin{enumerate}
+\item At least $X^\nu\exp((1-\kappa-o(1))M/\log M)$ distinct
+primitive triples satisfy, simultaneously for all $m\ge M$,
+\[
+ E_m(R^+)\ge 3s+(6\kappa-o(1))\frac M{\log M}.
+\]
+\item At least $X^\nu\exp((e(1-\kappa)-o(1))M/(\log M)^2)$
+distinct primitive triples satisfy, simultaneously for all $m\ge M$
+with $3\mid m$,
+\[
+ E_m(G^+)\ge 3s+\big(3e(2\kappa-1)-o(1)\big)\frac M{(\log M)^2}.
+\]
+\end{enumerate}
+All errors are uniform in $X$ and the indicated levels as $M\to\infty$.
+For every function $h(M)\to\infty$, on the range $X\ge M^2h(M)$
+one may instead require
+\[
+                       X\le \log c\le(1+o(1))X.
+\]
+\end{theorem}
+
+\begin{corollary}\label{slow}
+For any integer-valued rule $m(c)\to\infty$, however slowly,
+\[
+ \limsup_{c\to\infty}\big(E_{m(c)}(R^+)-3\log\log c\big)=+\infty .
+\]
+If $m(c)/(\log\log c\,\log\log\log c)\to\infty$, then
+$\limsup E_{m(c)}(R^+)/\log\log c=+\infty$.
+The same conclusions hold for the gcd sum if $3\mid m(c)$ eventually,
+using $\log\log c\,(\log\log\log c)^2$ in the second hypothesis.
+All upper limits range over primitive triples.
+\end{corollary}
+\begin{proof}
+Fix $\kappa>1/2$. For each large $M$ use arbitrarily large $X$
+so that $m(c)\ge M$ throughout the interval, then increase $M$.
+For the second assertion use $M=\lceil A\log X\log\log X\rceil$,
+first with $A$ fixed and then with $A$ arbitrarily large. In the
+gcd case square the factor $\log\log X$. In both cases
+$\log\log c=\log X+O(1)$ uniformly.
+\end{proof}
+
+\begin{corollary}\label{smallplus}
+In Theorem~\ref{joint}, for $\delta>0$ and fixed $0<\nu<5/16$,
+at least $\delta^{-\nu}\exp((\eta-o(1))A_*)$ triples satisfy
+\[
+ \log(\mathcal H_m B^\delta)
+ \le -(1-\eta-o(1))A_*-\frac{\beta_m}{2}\log(1/\delta)
+ \qquad(m\ge M).
+\]
+For $\delta=0$, even for each fixed $M\ge4$, a sequence of triples
+satisfies $\sup_{m\ge M}\mathcal H_m\to0$.
+\end{corollary}
+
+Section~\ref{sec:denom} gives a second application of the same
+multipliers to common divisors in elliptic divisibility sequences.
+
+\subsection*{Relation to earlier lower bounds}
+For ordinary excess
+\[
+                  D_0=\log(c/\rad(abc)),
+\]
+Stewart and Tijdeman \cite{ST} proved the existence of infinitely many triples with $D_0>k\sqrt L/\log L$ for each $k<4$. Van Frankenhuysen \cite{vF} and Bright \cite[Theorem~3.1]{Br} improved the constant, with Bright giving approximately $6.56338$. See also Dahmen \cite{Da} on counting ordinary hits. We use the classical idea of taking ratios of products of small primes.
+Corollary~\ref{ordinary} below obtains any coefficient below
+$4\sqrt e=6.59488\ldots$ with a multiplicity estimate by a direct
+entropy argument. We make no priority claim.
+
+The direct comparison $W_m\le(1-1/m)\log\rad$ gives
+\[
+               \beta_m L-W_m(abc)\ge (1-1/m)D_0-2L/m.
+\]
+A lower bound of order $\sqrt L/\log L$ for $D_0$ alone makes this estimate useful at sufficiently large multiples of $\sqrt L\log L$. To reach $3.88\sqrt L$ we control the largest prime exponent in the reduced pair in terms of its own height. A bound on the total size of the two products before cancellation would leave this step unresolved.
+
+\section{Prime products and their differences}
+For a large parameter $Y$ put
+\[
+ \PP(Y)=\{p\text{ prime}:Y/(\log Y)^2<p\le Y\},\quad
+ n=|\PP(Y)|,\quad \theta=\sum_{p\in\PP(Y)}\log p.
+\]
+We will use
+\begin{equation}\label{PNT}
+ n\sim Y/\log Y,\qquad \theta\sim Y,\qquad
+ n\log Y-\theta=(1+o(1))n .
+\end{equation}
+The first two assertions follow from the prime number theorem. For the last, partial summation gives
+$\sum_{p\le Y}\log(Y/p)=\int_2^Y\pi(t)\,dt/t\sim Y/\log Y$.
+The excluded primes together cost $o(Y/\log Y)$ even when each weight is replaced by $\log Y$.
+
+Write $\ell(x)=\sum_{p\in\PP(Y)}x_p\log p$ for a real vector. For distinct integer vectors $x,y$ suppose $|\ell(x)-\ell(y)|\le e^{-T}$ with $T>0$. Set $d=x-y$ and $D_\infty=\norm d_\infty$. Write $\prod p^{d_p}$ or its reciprocal in lowest terms as $c/b>1$ and put $a=c-b$. Then
+\begin{align}
+  0<\log(c/b)&\le e^{-T}, & a/c&<e^{-T},& L&\ge T,\label{close}\\
+  \sum |d_p|\log p&=\log(bc)=2L+\log(b/c).\label{mass}
+\end{align}
+The strict upper bound on $a/c$ uses $1-e^{-s}<s$ for $s>0$. For a fixed $x$, at most two $y$ give a particular $c/b$, by unique factorization.
+
+\begin{lemma}\label{charge}
+For these triples the following estimates hold.
+\begin{align}
+ \beta_m L-R_m(abc)&\ge T-\theta-\frac{T+e^{-T}}m
+              &&(m\ge\max\{4,D_\infty\}),\label{chargeR}\\
+ \beta_m L-G_m(abc)&\ge T-\theta-\frac{2L+T}m
+              &&(m\ge4).\label{chargeG}
+\end{align}
+\end{lemma}
+\begin{proof}
+Each weight at a positive valuation is at most $1-1/m$, so both costs on $a$ are at most $(1-1/m)(L-T)$. For $bc$ the gcd cost is at most $\theta$. If $D_\infty\le m$, every nonzero exponent $v$ in $bc$ contributes $1-v/m$ to the residue coefficient before omissions, including zero contribution when $v=m$. Thus $R_m(bc)\le\theta-\log(bc)/m$. Add the bounds, use coprimality and apply \eqref{mass}.
+\end{proof}
+
+The exponent cap has an exact relaxation. For all $m\ge4$ put
+\[
+ \Omega_m(N)=\sum_{p\mid N}
+      \left\lfloor\frac{v_p(N)-1}{m}\right\rfloor\log p.
+\]
+Then $R_m^+(N)=\log\rad N-\log(N)/m+\Omega_m(N)$ by Euclidean
+division. Hence \eqref{chargeR} holds without the cap if
+$\Omega_m(bc)$ is subtracted on the right, using the actual support
+weight $\log\rad(bc)$ in place of $\theta$.
+
+\subsection*{An example}
+Take $b=3^{11}5^7=13\,839\,609\,375$ and $c=7^{12}=13\,841\,287\,201$, so $a=1\,677\,826$. With the three primes $3,5,7$ we have $\theta=\log105$ and $\log(c/b)<1/8192$. Lemma~\ref{charge} with $T=\log8192$ gives, at every $m\ge12$,
+\[
+ E_m(R)\ge 6\left(\log\frac{8192}{105}
+              -\frac{\log8192+1/8192}{12}\right)-\log256>16 .
+\]
+The lemma uses only the indicated prime set and does not need \eqref{PNT}.
+
+\section{The level determined by the reduced height}
+
+Fix $0<\alpha\le1$, $C>0$ and $0<\kappa<1-\log\alpha$.
+Use $Y=\alpha M$, the integer vectors of $[0,M]^n$ and
+$T=\theta+\kappa n$. Partition $[0,M\theta]$ into intervals of length
+$e^{-T}$, allowing a shorter last interval. There are at most
+$1+M\theta e^T$ intervals. Since
+$n\log(M+1)-\theta=(1-\log\alpha+o(1))n$ by \eqref{PNT},
+one interval contains the values $\ell(x)$ of a set $V$ with
+\begin{equation}\label{bin}
+    \log |V|\ge (1-\log\alpha-\kappa+o(1))n.
+\end{equation}
+For distinct $x,y\in V$ let $L(x,y)$ be the reduced height $L$ in
+\eqref{close}. Join $x$ and $y$ by an edge when
+\begin{equation}\label{edge}
+    \norm{x-y}_\infty\le C\sqrt{L(x,y)}.
+\end{equation}
+By \eqref{close} and \eqref{mass},
+\begin{equation}\label{diagonal-height}
+    (\alpha-o(1))M\le T\le L(x,y)\le
+    \frac{M\theta+e^{-T}}{2}\le(\alpha/2+o(1))M^2.
+\end{equation}
+Thus every edge qualifies for \eqref{chargeR} at all integer levels
+$m\ge C\sqrt{L(x,y)}$ once $M$ is large. We bound the size of an
+independent set by repeatedly halving its coordinate diameters.
+
+\subsection*{Halving the diameter}
+Write $h_2(q)=-q\log q-(1-q)\log(1-q)$, with $0\log0=0$, and put
+\[
+    g(u)=h_2\left(\frac{1-\sqrt{1-4u}}2\right)
+    \quad(0\le u\le1/4),\qquad
+    g(u)=\log 2\quad(u>1/4).
+\]
+Then $g$ is nondecreasing and concave. Indeed, for $0<u<1/4$ and
+$v=\sqrt{1-4u}$,
+\[
+    g'(u)=\frac{1}{v}\log\frac{1+v}{1-v}
+          =2\sum_{k\ge0}\frac{v^{2k}}{2k+1}.
+\]
+This decreases with $u$, and the constant extension preserves concavity.
+
+We track how much dispersion remains after each halving. For a
+finite random variable $Z$ let $\mathrm{Ent}(Z)$ denote its Shannon
+entropy in nats, and put $I(Z;B)=\mathrm{Ent}(Z)-\mathrm{Ent}(Z\mid B)$.
+For a real-valued $Z$ write $d(Z)=\E|Z-Z'|$ with $Z'$ an independent
+copy. Write $d(Z\mid B)$ for the average of $d$ over the conditional
+laws given $B$, drawing both copies from the same conditional law.
+Further conditioning cannot increase this average, since
+\[
+ d(Z)=2\int_{\R}q(t)(1-q(t))\,dt,\qquad q(t)=\Pr(Z>t),
+\]
+and $q(1-q)$ is concave. The identity integrates the probability
+of crossing $t$.
+
+\begin{lemma}\label{halving}
+Let $Z$ have finite support in an interval of length $D>0$.
+There is a finite random label $B$ such that the support given
+any label of positive probability has diameter at most $D/2$ and
+\[
+ I(Z;B)\le g\left(\frac{d(Z)}D
+               -\frac32\left(\frac{d(Z\mid B)}D\right)^2\right).
+\]
+\end{lemma}
+\begin{proof}
+Let $r_i=\Pr(Z=z_i)>0$ for the distinct values $z_i$. Call an unordered pair $\{i,j\}$
+separated if $|z_i-z_j|>D/2$. Choose retention probabilities
+$\lambda_i$ to maximize
+\[
+    \sum_i r_i\log\lambda_i
+    \quad\text{subject to}\quad
+    0<\lambda_i\le1,\qquad
+    \lambda_i+\lambda_j\le1\quad\text{for separated pairs}.
+\]
+A maximum exists since the objective tends to $-\infty$ at any zero
+coordinate and $\lambda_i=1/3$ is feasible for every $i$.
+Split the interval into halves, assigning the midpoint to the
+lower half. Give each lower value $z_i$ the interval $I_i=(0,\lambda_i)$
+and each upper value the interval $I_i=(1-\lambda_i,1)$.
+Separated pairs lie in opposite halves and have disjoint intervals.
+
+The Karush--Kuhn--Tucker conditions give nonnegative multipliers
+$\mu_i$ and $\nu_{ij}=\nu_{ji}$ with
+\[
+    \frac{r_i}{\lambda_i}=\mu_i+\sum_{j\ne i}\nu_{ij}.
+\]
+Here $\mu_i$ vanishes unless $\lambda_i=1$, and $\nu_{ij}$ vanishes
+unless the pair is separated and $\lambda_i+\lambda_j=1$.
+Indeed, the gradient at a maximum belongs to the cone generated by
+the outward normals of the tight inequalities. Otherwise a separating
+direction would increase the objective while preserving feasibility
+for a sufficiently small step.
+
+Multiplication by $\lambda_i$ gives
+$r_i=\mu_i+\sum_{j\ne i}\nu_{ij}\lambda_i$. Summing over $i$ yields
+$\sum_i\mu_i+\sum_{i<j}\nu_{ij}=1$.
+Thus the law of $Z$ is a mixture of point masses at $z_i$ of weights
+$\mu_i$ and two-point laws of weights $\nu_{ij}$. Each pair with
+$\nu_{ij}>0$ has conditional probabilities $(\lambda_i,\lambda_j)$
+on $(z_i,z_j)$.
+
+Draw the mixture component $J$ independently of a uniform $U$ on
+$(0,1)$. Use the nondecreasing quantile of the selected component at $U$
+to generate $Z$. Given $Z=z_i$, the law of $U$ is uniform on $I_i$.
+Indeed every component containing $z_i$ uses precisely this interval
+for that outcome, up to endpoints. Cut $(0,1)$ at all the endpoints
+and let $B$ be the index of the resulting interval containing $U$,
+ignoring null events. The conditional support has diameter at most
+$D/2$ since separated pairs have disjoint intervals. For each
+possible $(z_i,b)$ the ratio $\Pr(B=b\mid Z=z_i)/\Pr(B=b)$ is
+$1/\lambda_i$, so
+\[
+ I(Z;B)=-\sum_i r_i\log\lambda_i
+       =\sum_{i<j}\nu_{ij}h_2(\lambda_i)\le g(P),\qquad
+ P=\sum_{i<j}\nu_{ij}\lambda_i\lambda_j
+\]
+by concavity and $g(0)=0$.
+
+For $q_J(t)=\Pr(Z>t\mid J)$, decomposition of the threshold variance
+gives
+\[
+ d(Z)=2\sum_{i<j}\nu_{ij}\lambda_i\lambda_j |z_i-z_j|
+       +2\int_{\R}\operatorname{Var}(q_J(t))\,dt
+ \ge DP+2\int_{\R}\operatorname{Var}(q_J(t))\,dt .
+\]
+To draw two conditionally independent samples given $B$, we can
+use the same $U$ and independent components $J,J'$ since each
+component's quantile is constant within each label. Given $J,J'$,
+the events that the samples exceed $t$ are upper intervals in $U$.
+The probability of crossing $t$ is therefore $|q_J(t)-q_{J'}(t)|$.
+
+For independent copies $W,W'$ of a bounded real variable with
+nondecreasing quantile $Q_W$, integration over two uniform arguments
+gives the Gini mean difference bound
+\[
+ \E|W-W'|=2\int_0^1(2u-1)(Q_W(u)-\E W)\,du
+ \le \frac2{\sqrt3}\sqrt{\operatorname{Var}(W)}
+\]
+by Cauchy--Schwarz. Apply this to $q_J(t)$, then use Cauchy--Schwarz
+on the interval of length $D$ containing the support. We obtain
+\begin{align*}
+ d(Z\mid B)^2
+ &=\left(\int_{\R}\E|q_J(t)-q_{J'}(t)|\,dt\right)^2\\
+ &\le \frac{4D}{3}\int_{\R}\operatorname{Var}(q_J(t))\,dt
+ \le \frac{2D}{3}(d(Z)-DP).
+\end{align*}
+This bounds $P$ by the argument of $g$ in the assertion.
+\end{proof}
+
+\begin{lemma}\label{cover}
+For $\alpha C^2>8$, every independent set $S$ of the graph
+\eqref{edge} satisfies
+\[
+    |S|\le\exp\big((F(\alpha C^2)+o(1))n\big),\qquad
+    F(Q)=\sum_{j=0}^{\infty}g\left(\frac{2^{1-j}}{Q}\right)-\frac1{Q^2}.
+\]
+\end{lemma}
+\begin{proof}
+Put $w=\log(Y/(\log Y)^2)$ and $D_j=M2^{-j}$.
+In every nonempty subset of $S$ of sup norm diameter at most $D_j$,
+each pair satisfies
+\begin{equation}\label{diam}
+    w\norm{x-y}_1\le\sum_p |x_p-y_p|\log p\le 2D_j^2/C^2.
+\end{equation}
+For distinct points this follows from \eqref{mass} and failure of
+\eqref{edge}. The estimate is immediate for identical points.
+
+Suppose $S$ is nonempty and draw $X$ uniformly from it.
+Let $B_0$ be constant. At step $j$, for each history $B_j=b$ of
+positive probability, the support has sup norm diameter at most
+$D_j$. Apply Lemma~\ref{halving} separately to each coordinate
+of this conditional law. Given $X$ and $b$, draw the resulting
+labels $A_p$ independently, each from its conditional law given
+$X_p$ and $b$. Write $A=(A_p)_p$ and $B_{j+1}=(B_j,A)$.
+The new conditional support has diameter at most $D_{j+1}$.
+Continue until $D_j<1$, when the conditional supports of integer
+vectors are singletons.
+
+Put $v_j=\sum_p d(X_p\mid B_j)/(nD_j)$ and
+$r_j=2D_j/(C^2nw)$. By \eqref{diam}, applied to two independent
+copies from the same conditional law, $v_j\le r_j$.
+At a fixed history $b$, suppress that conditioning in the notation.
+Subadditivity of entropy and conditional independence give
+\[
+ I(X;A)=\mathrm{Ent}(A)-\mathrm{Ent}(A\mid X)
+ \le \sum_p\big(\mathrm{Ent}(A_p)-\mathrm{Ent}(A_p\mid X_p)\big)
+ =\sum_p I(X_p;A_p).
+\]
+The averaged dispersion $d(X_p\mid A)$ is at most
+$d(X_p\mid A_p)$. Thus in Lemma~\ref{halving} we may replace the
+latter by the former. Average over coordinates and histories,
+using concavity of $g$ and convexity of the square. Since
+$D_{j+1}=D_j/2$, this yields
+\[
+ \frac{\mathrm{Ent}(X\mid B_j)-\mathrm{Ent}(X\mid B_{j+1})}{n}
+ \le g\left(v_j-\tfrac38 v_{j+1}^2\right).
+\]
+The argument is nonnegative by the same averaging.
+
+By \eqref{PNT}, $r_0\to 2/(\alpha C^2)<1/4$. Extend $v_j$ by
+zero after termination. For large $M$ we have $g'(u)\ge2$ on
+$0<u\le r_0$, so $g(u)-3u^2/4$ is increasing there. Telescoping
+from $\mathrm{Ent}(X)=\log|S|$ down to zero now gives
+\[
+ \frac{\log |S|}{n}
+ \le\sum_{j\ge0}g(v_j)-\frac34\sum_{j\ge1}v_j^2
+ \le\sum_{j\ge0}g(r_j)-\frac{r_0^2}{4},
+\]
+where $r_j=2^{-j}r_0$. Since $g(u)=O(u(1+|\log u|))$ as
+$u\downarrow0$, the summands are bounded by a constant times
+$(j+1)2^{-j}$ uniformly for large $M$. Passing to the limit proves
+the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\Delta$ be the maximum degree. The closed neighborhoods of a
+maximal independent set cover $V$. By \eqref{bin} and
+Lemma~\ref{cover},
+\[
+    1+\Delta\ge
+    \exp\big((1-\log\alpha-\kappa-F(\alpha C^2)+o(1))n\big).
+\]
+At a fixed vertex at most two incident edges give a specified ratio
+$c/b$. By \eqref{close}, $a<b$ for large $M$, so the same bound holds
+for unordered summands. At each edge the term $(T+e^{-T})/m$ in
+\eqref{chargeR} is $O_{\alpha,C}(\sqrt M)=o(n)$ uniformly for
+$m\ge C\sqrt L$. Thus \eqref{height}, \eqref{chargeR} and $A_m\ge6$
+give $E_m(R)\ge(6\kappa-o(1))n$ throughout this range.
+
+In particular, take $\alpha C^2>8$ and choose $\kappa=\gamma/\alpha$ with
+\begin{equation}\label{diagonal-rate}
+    0<2\gamma<\alpha\big(1-\log\alpha-F(\alpha C^2)\big).
+\end{equation}
+Since $n\sim\alpha M/\log M$, the strict inequality gives at least
+$\exp(\gamma M/\log M)$ distinct triples with the heights in
+\eqref{diagonal-height} and
+\[
+    E_m(R)\ge(6\gamma-o(1))\,M/\log M
+    \qquad(m\ge C\sqrt L).
+\]
+The following choices satisfy \eqref{diagonal-rate}, with
+$F(\alpha C^2)<U$ in each row.
+\[
+\begin{array}{c|c|c|c|c}
+    C & \alpha & U & \gamma & 6\gamma\\ \hline
+    3.88 & 3/4 & 1.28671 & 0.0003 & 0.0018\\
+    3.9  & 3/4 & 1.27671 & 0.004  & 0.024\\
+    4    & 3/4 & 1.22849 & 0.022  & 0.132\\
+    7    & 1   & 0.40585 & 0.297  & 1.782
+\end{array}
+\]
+
+For the numerical verification put $Q=\alpha C^2$ and
+$u_j=2^{1-j}/Q$. For $0\le j\le6$ take $b_j$ to be the least
+multiple of $10^{-7}$ in $[0,1/2]$ satisfying $b_j(1-b_j)\ge u_j$.
+For $k\ge0$, the number $b_6\,2^{-k}$ satisfies the same inequality
+with $u_{6+k}$. Since $h_2(q)\le q(1-\log q)$ for $0<q\le1/2$,
+the geometric tail gives
+\begin{equation}\label{numeric}
+    F(Q)\le\sum_{j=0}^{5}h_2(b_j)
+        +2b_6\big(1+\log(2/b_6)\big)-1/Q^2.
+\end{equation}
+The rational logarithm bounds described below give the third column
+from \eqref{numeric} and verify \eqref{diagonal-rate} for each row.
+\end{proof}
+
+
+\section{The common tail and its multiplicity}
+
+We use a distribution of exponents to control the height of a close
+pair. This method gives both a logistic law for the gcd cost and
+a family of bounded distributions for the perturbed height.
+The entropy of the logistic law at fixed mean absolute pair
+difference is related to the extremal problem for the second
+L-moment studied by Hosking~\cite{Hosking}.
+
+\begin{lemma}\label{law}
+Let $Z$ have a positive density $f$ on an interval, possibly
+unbounded, and zero density outside. Suppose $\E|Z|<\infty$ and $\log f(Z)$ has
+finite variance. For an independent copy $Z'$ write
+\[
+   h_f=-\E\log f(Z),\qquad J_f=\tfrac12\E|Z-Z'|.
+\]
+Take $\sigma,Y\to\infty$ with $Y/\sigma$ a fixed positive
+constant. For any fixed $0<\xi<1+h_f+\log(\sigma/Y)$,
+put $T=\theta+\xi n$. There are at least
+\[
+  \exp\big((1+h_f+\log(\sigma/Y)-\xi-o(1))n\big)
+\]
+distinct triples as in \eqref{close} with
+$L\le(J_f+o(1))\sigma\theta$.
+If $Z$ is supported on $[0,1]$ and $\sigma$ is an integer, the
+exponents of $bc$ are at most $\sigma$.
+\end{lemma}
+\begin{proof}
+Sample $n$ independent copies $Z_p$ and put $X_p=\lfloor\sigma Z_p\rfloor$.
+Condition the sample on the event
+\[
+ \max_p|Z_p|\le n^2,\qquad
+ -\sum_p\log f(Z_p)\ge n(h_f-n^{-1/4}).
+\]
+It has probability $1-o(1)$ by Markov's inequality, a union
+bound and Chebyshev's inequality. After conditioning, every vector
+of integer parts has probability at most
+$P_*=\exp(-n(\log\sigma+h_f-o(1)))$.
+On the intersection of any cell with the conditioning event the
+original joint density is at most $\exp(-n(h_f-n^{-1/4}))$ and the cell volume is $\sigma^{-n}$.
+Dividing by the probability of the event gives the bound.
+
+Partition the range of $\ell(X)$ into intervals of length $e^{-T}$.
+There are at most $B_*=\exp(T+o(n))$ bins, since the range
+has length $O((1+\sigma n^2)\theta)$ and $\log Y=o(n)$.
+Sample a bin with its probability under the conditioned law and
+draw $X,Y'$ independently from the law in that bin.
+If $p_x$ denotes the vector mass before bin selection, then a
+fixed difference $d$ receives probability in this experiment at
+most $B_*P_*$. Indeed a bin $I$ of mass $p_I>0$ contributes
+\[
+       \frac{1}{p_I}\sum_{x,\,x-d\in I}p_xp_{x-d}\le P_* ,
+\]
+where membership means membership of the logarithmic value.
+By \eqref{PNT} this proves the desired exponential upper bound on
+the probability of any single difference, including zero.
+
+For each coordinate the expected absolute difference is no larger
+than for two independent vectors from the conditioned law. To see
+this, for a threshold $t$ write $q_I=\Pr(X_p>t\mid I)$.
+The crossing probability is $\E[2q_I(1-q_I)]$, at most
+$2\E[q_I](1-\E[q_I])$. Integration over $t$ gives the claim.
+For independent vectors, dropping both conditioning events in
+the numerator of this nonnegative expectation and accounting for
+rounding bounds the expectation by
+$(2\sigma J_f+1)/(1-o(1))^2$.
+Setting $L(X,X)=0$, \eqref{mass} gives
+$\E L(X,Y')\le(J_f+o(1))\sigma\theta$.
+Markov's inequality gives probability at least $1/(1+\log Y)$
+of not exceeding $1+1/\log Y$ times this bound.
+The zero difference is negligible, and at most two differences
+produce a given ratio after orientation. This gives the count.
+The last assertion follows from the range of the integer parts.
+\end{proof}
+
+For an increasing differentiable quantile $Q$ used below, put
+$A(u)=u(1-u)$. Substitution in the density and the threshold
+identity for independent copies give
+\[
+     h_f=\int_0^1\log Q'(u)\,du,\qquad
+     J_f=\int_0^1 A(u)Q'(u)\,du .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{tail}]
+For the residue cost use the uniform law on $[0,1]$, with $h_f=0$
+and $J_f=1/6$. Take $Y=\sigma=M$ and $\xi=\kappa$.
+The exponent bound in Lemma~\ref{law} gives \eqref{chargeR}
+at all $m\ge M$. We have $(T+e^{-T})/M=O(1)=o(n)$.
+The asserted count, height and error follow from
+Lemma~\ref{law}, \eqref{PNT} and \eqref{height}.
+
+For the gcd cost take the logistic quantile
+$Q(u)=\log(u/(1-u))$. Here $Q'=1/A$, hence $J_f=1$ and
+$h_f=2$. The tails are exponential and
+$f(Q(u))=u(1-u)$, so all hypotheses of the lemma hold.
+Set
+\[
+    \sigma=\frac{M}{2\log M},\qquad Y=e\sigma,\qquad \xi=2\kappa.
+\]
+The entropy available before subtracting $\xi$ is $2$ per
+coordinate. We obtain $n\sim eM/(2(\log M)^2)$,
+$L\le(e/4+o(1))M^2/(\log M)^2$ and
+$(2L+T)/M\le(1+o(1))n$.
+Thus \eqref{chargeG} gives a saving of
+$(2\kappa-1-o(1))n$ before multiplication by
+$A_m=6+O(1/M)$. Apply \eqref{height}.
+\end{proof}
+
+\begin{corollary}\label{ordinary}
+For every fixed $0<\kappa<1$ and sufficiently large $Y$, at least
+$\exp((2-2\kappa-o(1))Y/\log Y)$ distinct primitive triples satisfy
+\[
+ L\le(1/e+o(1))Y^2,\qquad
+ D_0\ge(2\kappa-o(1))Y/\log Y.
+\]
+In particular $\limsup D_0\log L/\sqrt L\ge4\sqrt e$.
+\end{corollary}
+\begin{proof}
+Take $\sigma=Y/e$ and $\xi=2\kappa$ in the preceding logistic construction.
+Since $a<ce^{-T}$ and $\rad(bc)\le e^\theta$, we have
+$D_0>T-\theta$. Use $L\ge T$, monotonicity of
+$\sqrt L/\log L$ for large $L$, and then $\kappa\uparrow1$.
+\end{proof}
+
+\begin{proposition}[Transfer from ordinary excess]\label{frompack}
+Fix $K>0$. Suppose that for each $0<u<K$ and every sufficiently large $X$
+there are at least $\exp((K-u-o(1))\sqrt X/\log X)$ distinct
+triples with $L\le X$ and $D_0\ge u\sqrt X/\log X$.
+For either cost, and every fixed $0<\kappa<1$, at least
+\[
+  \exp\left(\left(\frac{K^2}{16}(1-\kappa)-o(1)\right)
+                    \frac{M}{(\log M)^2}\right)
+\]
+triples satisfy, simultaneously at all $m\ge M$,
+\[
+ E_m(W)\ge\left(\frac{3K^2}{16}(2\kappa-1)-o(1)\right)
+                     \frac{M}{(\log M)^2}.
+\]
+Consequently $3e$ in the gcd bound of Corollary~\ref{constant}
+can be replaced by $3K^2/16$ under this hypothesis.
+\end{proposition}
+\begin{proof}
+Take $u=\kappa K$ and $X=(KM/(8\log M))^2$, so
+$\sqrt X/\log X\sim KM/(16\log^2 M)$. Use
+$\beta_m L-W_m(abc)\ge(1-1/M)u\sqrt X/\log X-2X/M$,
+\eqref{height} and $A_m=6+O(1/M)$. For the last assertion take
+$m=M$ and then $\kappa\uparrow1$.
+\end{proof}
+
+In particular, any improvement on $K=4\sqrt e$ with the multiplicity
+in the hypothesis improves the coefficient $3e$ in the gcd bound.
+
+\subsection*{Limits of the entropy and first-moment estimates}
+For differentiable quantiles with positive derivative satisfying
+the two integral formulas, Jensen's inequality gives
+\[
+     h_f=2+\int_0^1\log(A(u)Q'(u))\,du\le2+\log J_f.
+\]
+Equality holds for the logistic law up to scale and translation.
+As the exponential counting rate tends to zero, the largest
+ordinary coefficient supplied by the estimates of
+Lemma~\ref{law}, with $q=J_f\sigma/Y$, is bounded by
+\[
+ \frac{2(1+h_f+\log(\sigma/Y))}{\sqrt q}
+      \le\frac{2(3+\log q)}{\sqrt q}\le4\sqrt e.
+\]
+The last maximum occurs at $q=e^{-1}$. For the gcd estimate set
+$\sigma=a_* M/\log M$, $Y=b_* M/\log M$ and $r=a_*J_f$.
+With the same counting convention, the coefficient of
+$M/(\log M)^2$ obtained using \eqref{chargeG} is bounded by
+\[
+ 6 b_*\big(3+\log(r/b_*)-2r\big)
+       \le 6 r\exp(2-2r)\le 3e.
+\]
+Maximize first over $b_*>0$, then over $r>0$. These limits apply
+only to this choice of entropy and mean distance estimates.
+
+\begin{proof}[Proof of Theorem~\ref{perturb}]
+For each fixed $t\ge0$ the normalizing integral in the theorem is
+strictly decreasing and continuous in $\lambda>0$, with limits
+infinity and zero. Use the quantile $Q(0)=0$,
+$Q'(u)=1/(\lambda+tA(u))$, so $Q(1)=1$. Its density is positive
+with bounded logarithmic derivative on the interval. We have
+$tJ_f=1-\lambda$ and $\log\alpha=h_f-tJ_f$.
+
+Use Lemma~\ref{law} with $\sigma=m$, $Y=\alpha m$ and
+$\xi=1+tJ_f-\eta$. The count exponent is $(\eta-o(1))n$.
+For these triples use \eqref{chargeR} without prime omissions,
+$B\ge c/2$ and $L\le(J_f+o(1))m\theta$ to get
+\begin{align*}
+ \log\left(\mathcal H_m(a,b)B^{t/(m\log m)}\right)
+ &\le -\xi n+\frac{T+e^{-T}}m+\log2+\frac{tL}{m\log m}\\
+ &\le -(1-\eta-o(1))n .
+\end{align*}
+Now $n\sim\alpha m/\log m$. Take the upper limit and then let
+$\eta$ decrease to zero.
+
+Finally this quantile maximizes $h_f-tJ_f$ among smooth quantiles
+on $[0,1]$ with positive derivative and the same endpoints. Indeed for each
+$u$ the function $z\mapsto\log z-(\lambda+tA(u))z$ is maximized
+at $z=Q'(u)$, and the integral of the extra term $-\lambda Q'$
+is fixed. Testing the uniform law gives $\alpha\ge e^{-t/6}$.
+As $t\to\infty$, $0<\lambda\le1$ tends to zero by the normalizing
+equation and dominated convergence along any sequence bounded away
+from zero. Also $\int_0^1\log(A(u)+\lambda/t)\,du\to-2$
+by domination by $|\log A|+1$ for $t\ge1$. Thus
+$\log\alpha=1-\log t+o(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+The normalizing equation gives continuity of $\lambda$ and
+$\alpha$ on $[0,\infty)$ by strict monotonicity in $\lambda$
+and continuity of the integrals. We have $\alpha(0)=1$.
+It suffices to pass along subsequences with $M/S\to t$ in
+$[0,\infty]$. Indeed failure with a fixed positive slack in
+either exponent would give a violating subsequence with such
+a limit.
+
+For $t<\infty$ we have $\delta M\log M\to t$. For $t=0$ this
+follows from $\log M\le\log S$ eventually when $\delta>0$,
+and for $t>0$ from $\log M\sim\log S$. Use the fixed quantile
+for $t$ in the proof of Theorem~\ref{perturb}, now with
+$\sigma=M$, $Y=\alpha(t)M$ and $\xi=1+tJ_f-\eta$.
+Then $n\sim A_*$. The same count holds and the bound, uniformly
+for $m\ge M$, is
+\[
+ \log(\mathcal H_m B^\delta)
+ \le -\xi n+(T+e^{-T})/M+\log2+\delta L
+ \le -(1-\eta-o(1))n ,
+\]
+since $L\le(J_f+o(1))M\theta$ and $\theta/n\sim\log M$.
+
+If $t=\infty$, then $Y_*\sim eS$. Take $Y=eS$, $\sigma=S$,
+$\xi=2-\eta$ and use the logistic law conditioned on $[-R,R]$
+for a sufficiently large \emph{fixed} $R$. Its entropy $h_R$
+tends to $2$ and $J_R$ tends to $1$ as $R$ grows, by integrability
+of the log density and first absolute moment. For fixed $R$ all
+exponents are bounded by $2RS+1\le M$ eventually. Lemma~\ref{law}
+gives log count at least $(h_R-\xi-o(1))n$ with $n\sim A_*$.
+Here $\delta L\le(J_R+o(1))n$ and $(T+e^{-T})/M=o(n)$.
+The preceding uniform bound thus has right side
+$(-\xi+J_R+o(1))n$. Choose $R$ large enough for any prescribed
+slack before letting $M$ increase. Finally
+$\log S\sim\log(1/\delta)$ gives the stated second equivalent.
+\end{proof}
+
+\section{Multiplication and prescribed heights}\label{sec:mult}
+
+We first construct a set of integers independent of the input triple.
+A prime $p$ in the variable part of such an integer $d$ satisfies
+$p+1\mid d/p$. This condition will force an extra order of vanishing
+at $p$. It is the reason for using shifted primes.
+
+\subsection*{Selecting the multipliers}
+For $z\ge2$ set $J_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$.
+
+\begin{lemma}\label{smooth}
+Fix a positive integer $F$ and $2<\alpha<8/3$. For $y=z^\alpha$
+there are $\gg_{F,\alpha} y/\log y$ primes $p\in(y/2,y]$ with
+$p\equiv-1\bmod F$ and $p+1\mid J_z$.
+\end{lemma}
+\begin{proof}
+Put $\rho=1/\alpha>3/8$. We use the progression theorem of
+Pascadi \cite[Definition~1.1 and Theorem~1.3(i)]{Pascadi} for
+triply well-factorable weights, in the sense of Maynard
+\cite[Definition~2]{Maynard}. Choose constants
+\[
+                  1-\rho<A<B<\theta<5/8 .
+\]
+Take finitely many pairwise disjoint closed intervals
+$[a_i,b_i]\subset(0,\rho)$ of positive length with
+\[
+      A<\sum_i a_i<\sum_i b_i<B,\qquad
+                         \max_i b_i<(\theta-B)/4.
+\]
+For example take sufficiently many distinct numbers near
+$(A+B)/(2r)$ for $r$ intervals, then choose small neighborhoods.
+Use the indicator $\lambda_q$ of the products
+$q=F\prod_i p_i$ with $p_i$ prime in $(y^{a_i},y^{b_i}]$.
+
+This weight is triply well-factorable at level $Q=y^\theta$.
+Indeed, for any $Q_1Q_2Q_3=Q$ with all $Q_j\ge1$, distribute the
+factors with sizes $b_i$ and $\log_y F$ into three groups of
+capacities $\log_y Q_j$. Fill one group until the next factor
+would exceed its capacity, then go to the next group. Failure
+would leave less than $3(\theta-B)/4$ in total unused capacity,
+whereas the total sizes are at most $B+o(1)$. Each group gives
+a one-bounded indicator supported up to $Q_j$ (use the identity
+at $1$ for an empty group). Their Dirichlet convolution is exactly
+$\lambda$ by unique factorization and disjointness of the prime
+intervals. For large $y$ no $p_i$ divides $F$.
+
+The theorem with residue $-1$ applies at both $y$ and $y/2$, since
+$Q\le(y/2)^{5/8-\epsilon}$ for some fixed $\epsilon>0$. Subtraction
+shows that the number of incidences $q\mid p+1$ in our interval is
+\[
+ (\pi(y)-\pi(y/2))\sum_q\frac{\lambda_q}{\varphi(q)}
+                 +O(y/\log^3 y)\gg_{F,\alpha} y/\log y .
+\]
+Indeed $\varphi(q)\le q$ and each sum of reciprocal primes in a
+chosen interval tends to $\log(b_i/a_i)>0$. Each $p+1$ gives
+only boundedly many incidences since all the $p_i$ exceed a fixed
+positive power of $y$. The remaining factor $(p+1)/q$ is at most
+$2y^{1-A}<z$ for large $y$, and every prime factor of $q$ is at
+most $z$.
+
+For each prime $l\le\sqrt z$ discard $p+1$ divisible by the first
+$l^j>z$, and for $l>\sqrt z$ discard multiples of $l^2$. This
+removes $O(y/\sqrt z)$ candidates by summing $1/z$ in the first
+range and $1/l^2$ in the second. All remaining prime powers
+divide $J_z$.
+\end{proof}
+
+The same argument with Maynard's original theorem
+\cite[Theorem~1.1]{Maynard} works with $5/8$ replaced by $3/5$.
+For $1<\alpha<2$, ordinary Bombieri--Vinogradov
+\cite[(1.1)]{Pascadi} suffices by choosing $\theta<1/2$.
+Lichtman's shifted-prime theorem \cite[Theorem~1.1]{Lichtman}
+allows a smaller smoothness exponent without imposing our fixed
+progression. Here we need the progression even when it depends
+on several different curves.
+
+\begin{lemma}\label{manyd}
+Fix positive integers $F,C_0$, distinct primes $l_1,l_2$, and
+$0<\lambda<5/8$. For every sufficiently large real $N$ set
+\[
+ u=\log N,\quad z=u/(\log u)^2,\quad D=C_0J_z .
+\]
+There are at least $N^\lambda$ distinct integers
+\[
+ d=D n l_1^j l_2^k\in[N,(1+o(1))N],\qquad j,k\ge0,
+\]
+where $n$ is squarefree, $\log n=(1-o(1))u$, and each $p\mid n$
+is greater than $z$, with $p\equiv-1\bmod F$ and $p+1\mid J_z$.
+\end{lemma}
+\begin{proof}
+Choose $2<\alpha<8/3$ with $(1-1/\alpha)>\lambda$.
+Write $y=z^\alpha$. Since $\log D=O(z)$ by the prime number theorem,
+we can choose
+\[
+           k_0=\left\lfloor\frac{u-\log D-\sqrt u}{\log y}\right\rfloor
+\]
+different primes from Lemma~\ref{smooth} and take their product $n$.
+Then $\sqrt u\le\log(N/(Dn))\le \sqrt u+\log y+k_0\log 2=o(u)$.
+If the pool has size $P$, the number of choices has logarithm
+\[
+ \log\binom P{k_0}\ge k_0\log(P/k_0)
+     \ge(1-1/\alpha-o(1))u .
+\]
+For any $Z\to\infty$ one can choose nonnegative integers $j,k$ with
+\begin{equation}\label{rounding}
+                 Z\le j\log l_1+k\log l_2\le Z+o(1).
+\end{equation}
+Indeed $\log l_2/\log l_1$ is irrational. The largest circular gap of
+the residues $k\log l_2$ modulo $\log l_1$ for $0\le k\le Z/(2\log l_2)$
+tends to zero by density and compactness. Choose the first residue at
+or after that of $Z$ on the circle and round $(Z-k\log l_2)/\log l_1$
+up to get $j$. Apply this with $Z=\log(N/(Dn))$. The primes above
+$z$ recover $n$, proving distinctness. The same proof gives the
+classical variant by taking $\alpha<2$ when $\lambda<1/2$.
+\end{proof}
+
+\subsection*{The elliptic quotient}
+Use the curve and the map
+\[
+ \mathcal E:\ y^2-y=x^3,\qquad \pi(x,y)=y,\qquad
+ T=(0,0),\qquad \pi(O)=\infty.
+\]
+The point $T$ is a flex of order three. Translation by $T$ induces
+$t\mapsto 1/(1-t)$ and negation induces $t\mapsto1-t$, by the
+chord law. They generate the six permutations of $0,1,\infty$.
+For $d\ne0$, multiplication by $d$ commutes with
+$(x,y)\mapsto(\zeta_3 x,y)$, so it induces a rational map $\phi_d$
+over $\mathbb Q$ of degree $d^2$ on the quotient line. Indeed the
+invariant functions are precisely the functions of $y$, and
+$\deg[d]=d^2$. The ratio $x([d]P)/x(P)$ is likewise a rational
+function of $y$ over $\mathbb Q$. This is the cubic case of the
+isogeny constructions in \cite[\S4]{Vid}. For related twists in the
+study of heights see \cite[preprint, \S5.2]{NX}. We use the
+standard degree, formal group and height facts of
+\cite[Chs.~III, IV, VII and VIII]{Sil}.
+
+For $t\in\mathbb Q\setminus\{0,1\}$ with $t=u/v$ in lowest terms,
+sort $|u|,|v-u|,|v|$ to obtain a primitive triple. The six
+permutations just described leave that triple unchanged and account
+for all its ratios. Write $P(t)=|uv(v-u)|$ for the product of the
+entries. We reserve $P(t)$ for the product and use $P$ alone for a point of $\mathcal E$ in the next two lemmas.
+If $L(t)$ is the log of the largest entry, then
+$h(t)\le L(t)\le h(t)+\log2$. Define
+\[
+               h_*(t)=\lim_{i\to\infty}4^{-i}h(\phi_2^i(t)).
+\]
+The usual rational map height bound $h(\phi_d(t))=d^2h(t)+O_d(1)$
+makes the limit converge by telescoping. Commuting $\phi_d$ with
+$\phi_2$ inside the limit gives
+\begin{equation}\label{can}
+ h_*(\phi_d(t))=d^2 h_*(t),\qquad |h_*(t)-L(t)|\le C
+\end{equation}
+for an absolute $C$ on nonbranch rational inputs. For the first
+identity the error $O_d(1)$ disappears for each $d$, so the second
+estimate can be used at the output with the same $C$ for every $d$.
+The limit is invariant under the six permutations since multiplying
+a translate by $2^i$ changes only the sign and a translate by a
+multiple of $T$, each inducing a bounded height change.
+For a rational ordinate, $h_*=0$ precisely at a torsion point.
+Indeed height zero gives a bounded sequence of rational ordinates
+under doubling, so two iterates of the point coincide by finiteness
+of the fibres. The converse is immediate. In particular there is a
+uniform positive lower bound for nonzero $h_*$ on $\mathbb Q$ by
+finiteness at bounded height.
+
+\begin{lemma}[Local valuations]\label{local}
+Let $t$ be a nonbranch rational number of positive $h_*$ and $d>0$.
+Then
+\[
+ P(\phi_d(t))=P(t)Z^3,\qquad Z\in\mathbb Z_{>0}.
+\]
+At a prime $p$ put $v=v_p(P(t))$, $e_p=v_p(d)$ and $w=v_p(Z)$.
+If $v>0$ then $w\ge e_p$, with equality when $v\ge2$.
+If $v=0$, $p\ne3$ and the group order of the reduction of the twist
+\[
+                    y^2-y=t(t-1)x^3
+\]
+divides $d/p^{e_p}$, then $w\ge e_p+1$.
+\end{lemma}
+\begin{proof}
+No multiple is a branch point. Since $y(y-1)=x^3$, the quotient
+$\phi_d(t)(\phi_d(t)-1)/(t(t-1))$ is a rational cube. Taking
+absolute values and clearing the two cubed denominators gives a
+rational cube for the product ratio. It remains to control old primes
+and the stated new ones.
+
+At an old prime work over an extension containing a cube root of
+$t(t-1)$, with the valuation normalized by $v_p(p)=1$.
+Translate $P$ by a multiple of $T$ so the new ordinate $y$ is near
+infinity, with $v_p(y)=-v$. The resulting multiple differs from
+$[d]P$ by another multiple of $T$, which preserves the sorted
+triple. At $O$ use $u=-x/y$. Then
+$u^3=(1-y)/y^2$ has valuation $v$. The integral formal group gives
+\[
+                  [r]u=u W_r(u^3),\qquad
+                  W_r\in\mathbb Z[[z]],\quad W_r(0)=r .
+\]
+Indeed the linear coefficient is $r$ and equivariance under
+$u\mapsto\zeta_3u$ excludes degrees other than $1\bmod3$.
+This expansion at the smooth origin is integral also at $3$.
+For $r$ prime to $p$ the valuation of $u^3$ is unchanged. For $r=p$
+it rises by at least three and by exactly three if $v_p(u^3)\ge2$.
+Iteration proves the old-prime assertion and integrality of $Z$.
+
+If $v=0$ and $p\ne3$, $t(t-1)$ is a unit and the displayed twist
+has good reduction, including at $2$. Its point $(1,t)$ maps to
+the chosen lift of $t$. Multiplication by $d/p^{e_p}$ brings this
+point into the kernel of reduction. In its local parameter the
+valuation is at least one. Each further multiplication by $p$
+raises it by at least one by the integral formal group. The ordinate
+has pole order three with unit leading coefficient at the origin,
+so the product valuation is at least $3(e_p+1)$.
+\end{proof}
+
+\begin{lemma}[Multiplicity]\label{collisions}
+Let the initial triples have $0<h_*(t)\le U$, $U\ge1$, with one
+ratio chosen per triple. Among all pairs $(t,d)$ with $d$ a positive
+integer, each sorted output triple occurs $O(U)$ times.
+\end{lemma}
+\begin{proof}
+Choose the real cube root for every lift, so an ordinate has just
+one real lift. Fix an output and a real lift $R$ of one of its
+ratios. Each pair satisfies $[d]P=\pm R+iT$. Thus
+$[3d]P=\pm[3]R$. All the initial points lie on a common rational
+twist in the following sense. Let $x_0=x([3]R)\ne0$. The ratios
+$x(P)/x_0$ are rational by the invariant function above. The points
+with $x/x_0,y$ rational form the image of the rational points of
+$y^2-y=x_0^3 X^3$ under $x=x_0 X$, a group. All its torsion points
+have $h_*=0$, so their number is bounded absolutely by the uniform
+height bound and the degree of $\pi$.
+
+Fix one pair $(P_0,d_0)$ and absorb the possible signs by negation.
+Modulo torsion, $[a]P=[b]P_0$ where $a=d/\gcd(d,d_0)$ and
+$b=d_0/\gcd(d,d_0)$. Choose integers $i,j$ with $ia+jb=1$.
+Then $Q=iP_0+jP$ has $P=[b]Q$ and $P_0=[a]Q$ modulo torsion.
+Adding torsion preserves $h_*$ by multiplying through by its order
+in \eqref{can}. Thus $a,b\ll\sqrt U$ by the positive lower bound
+for $h_*(\pi(Q))$. There are $O(U)$ possible ratios $d/d_0$,
+each fixing $d$. For each $d$ the possible points differ, up to
+sign, by torsion. This gives the claimed bound.
+\end{proof}
+
+\subsection*{The initial triples}
+For $P=abc$ write $S_m(P;W)=\tfrac13\beta_m\log P-W_m^+(P)$.
+We will use
+\begin{equation}\label{SE}
+                  E_m(W^+)\ge (6/\beta_m)S_m(P;W)-\log256,
+\end{equation}
+which follows from $P\le c^3$ and \eqref{height}. Using the product
+allows us to track a cube multiplier even when the two summands
+have very different sizes.
+
+Use Lemma~\ref{law} with one change of partition. For the uniform
+law take $\sigma=Y=M-\lceil\sqrt M\rceil$, $\xi=\kappa$. For the
+logistic law retain exactly the parameters of Theorem~\ref{tail}.
+In each case take $T=\theta+\xi n$ and
+$q=45\cdot2^i$ with $e^T/2<q\le e^T$. For each vector $x$ use the
+pair of labels
+\[
+ \left(\left\lfloor\frac{\ell(x)}{\log(4/3)}\right\rfloor,\
+                    \prod_{p\in\PP(Y)}p^{x_p}\bmod q\right).
+\]
+All primes used are greater than five for large $M$, so negative
+powers are permitted. This use of a congruence is related to
+\cite{Br}. The number of labels is at most $\exp(T+o(n))$.
+The single-difference probability bound and the threshold argument
+in Lemma~\ref{law} apply to any partition. In the height calculation
+the discrepancy $|\ell(x)-\ell(y)|$ is now at most $\log(4/3)$,
+adding only $O(1)$ to the bound on the mean. After cancellation,
+\[
+ 1<c/b\le4/3,\qquad q\mid a=c-b,\qquad
+       T-O(1)\le L_0=\log c\le(J_f+o(1))\sigma\theta .
+\]
+Here $a<b$, so sorting creates no further multiplicity. This gives
+the two counts of Theorem~\ref{tail} with the same asymptotic
+errors, including the upper bounds on $L_0$. The exponent cap for
+$bc$ in the uniform case is now $M-\lceil\sqrt M\rceil$.
+
+We allow the following initial costs $B_m$ for the whole product,
+charging $2,3,5$ once regardless of their valuations:
+\[
+ \begin{split}
+ B_m(R)&=\log30+(1-1/m)\log(a/q)+\theta-\log(bc)/m,\\
+ B_m(G)&=\log30+(1-1/m)\log(a/q)+\theta .
+ \end{split}
+\]
+For $R$ this uses the cap, and for $G$ every prime on $bc$ costs
+at most its logarithm. In either case $W_m^+(P)\le B_m(W)$.
+Writing $S_m^0(W)=\beta_m\log P/3-B_m(W)$ gives
+\[
+ S_m^0(R)=(1-1/m)\log q-\theta-\log30+\tfrac13\log(bc/a^2),
+ \qquad S_m^0(G)=S_m^0(R)-\log(bc)/m ,
+\]
+where the formulas are evaluated on the respective initial families.
+Since $bc\ge a^2$, the estimates in the proof of Theorem~\ref{tail}
+give, uniformly for $m\ge M$,
+\begin{equation}\label{initialgain}
+ \begin{split}
+ S_m^0(R)&\ge(\kappa-o(1))M/\log M,\\
+ S_m^0(G)&\ge\big(e(2\kappa-1)/2-o(1)\big)M/(\log M)^2 .
+ \end{split}
+\end{equation}
+
+\subsection*{Charging the multiplier}
+Write $r_m(v)=\lceil v/m\rceil-v/m$ and
+$g_m(v)=1-\gcd(v,m)/m$ for $v\ge0$. Both are subadditive.
+For $r_m$ this follows by rounding, and for $g_m$ a multiple
+of $m$ has no effect while two nonmultiples each cost at least
+$1/2$. In particular
+\begin{equation}\label{localsub}
+ \begin{split}
+ r_m(v+3w)&\le r_m(v)+\beta_m w,\\
+ g_m(v+3w)&\le g_m(v)+\beta_m w\qquad(3\mid m).
+ \end{split}
+\end{equation}
+At a new prime with $w\ge e_p+1$ we also have, for $m\ge6$,
+\begin{equation}\label{newgain}
+ \begin{split}
+ \beta_m w-r_m(3w)&\ge\beta_m e_p-2/m,\\
+ \beta_m w-r_m(3w)&\ge 1\qquad(e_p=1),\\
+ \beta_m w-g_m(3w)&\ge\beta_m e_p\qquad(3\mid m).
+ \end{split}
+\end{equation}
+The first bound uses $r_m\le1-1/m$, the second uses
+$w-\lceil3w/m\rceil\ge1$ for $w\ge2$, and the last uses
+$\gcd(3w,m)\ge3$. The $2/m$ loss in the first bound matters
+when the exponent of $p$ in $d$ is large.
+
+Take $t=a/c$ in the initial family, so $h_*(t)=L_0+O(1)>0$.
+Let $d=3J_z n' 2^j5^k$ be a multiplier from Lemma~\ref{manyd}
+with $F=C_0=3$, $l_1=2,l_2=5$ and squarefree part $n'$ above $z$.
+We use $n'$ here to distinguish this product from the number of
+coordinates in the sampling argument. Every new prime $p\mid d$
+satisfies the group order hypothesis of Lemma~\ref{local}.
+Indeed $3$ is old. For $p\le z$ the group order is $3b_p$
+by the rational flex, with $b_p<p$ by Hasse for $p\ge5$ and
+by direct count at $2$. Thus $3b_p\mid 3J_z$ and $p\nmid 3b_p$.
+For $p\mid n'$ the cube map is bijective modulo $p$ since
+$p\equiv-1\bmod3$. The twist has exactly one abscissa for each
+ordinate and one point at infinity, hence group order $p+1\mid J_z$.
+
+Let $P'=P(\phi_d(t))$. For $m\ge M\ge6$ the local comparisons give
+\begin{align}
+ S_m(P';G)&\ge S_m^0(G)+\beta_m\log d
+                                    &&(3\mid m),\label{trackG}\\
+ S_m(P';R)&\ge S_m^0(R)+\beta_m\log d
+   +\frac{3\log n'-2\vartheta(z)-\mathcal L}{m},
+ \label{trackR}
+\end{align}
+where $\vartheta(z)=\sum_{p\le z}\log p$. One can always take
+$\mathcal L=4\log(bc)$, and one may take $\mathcal L=0$ if
+$3v_p(d)\le\lceil\sqrt M\rceil$ for every $p\mid bc$.
+
+Here are the details. Work in units of $\log p$. For each prime
+the gain relative to its initial allowance $b_p^*$ is
+$\beta_m w+b_p^*-w_m(v+3w)$, with $w_m=r_m$ or $g_m$.
+Primes outside $d$ require only \eqref{localsub}.
+At $2,3,5$ the initial allowance is at least one and the final
+cost at most one. For $G$ all other old primes have allowance
+at least their maximum possible cost. Thus Lemma~\ref{local}
+and \eqref{newgain} give \eqref{trackG}.
+
+For $R$ a new prime of $n'$ gives an extra $3/m$ above $\beta_m$
+by \eqref{newgain}. At an old prime of $a$ outside $30$ the
+allowance $(1-1/m)v$ covers the final cost. If also $p\mid n'$,
+\[
+          \beta_m w+(1-1/m)v-r_m(v+3w)\ge1 .
+\]
+For $v=w=1$ this is equality, for $v=1,w\ge2$ use
+$2\beta_m\ge1$, and for $v\ge2$ use $r_m\le1-1/m$.
+At a prime of $bc$ with $e_p>0$ the allowance is $1-v/m$.
+The loss relative to $\beta_m e_p$ is at most $(v-1)/m$.
+Forgoing an extra $3/m$ if $p\mid n'$ costs in total at most
+$4v/m$. This gives the stated general $\mathcal L$. With the
+additional bound on $e_p$, $v+3e_p\le m$. If $w=e_p$ the gain
+is exactly $e_p$ by the residue formula. If $w>e_p$ then $v=1$
+by Lemma~\ref{local}, so the gain is at least
+$\beta_m(e_p+1)\ge\beta_m e_p+3/m$. This proves the sharper form.
+
+\begin{proof}[Proof of Theorem~\ref{shell}]
+First suppose $s=\log X>\sqrt M$. For each initial ratio apply
+Lemma~\ref{manyd} with the parameters just given and
+\[
+       N=\left(\frac{X+C}{h_*(t)}\right)^{1/2},
+             \qquad 2\nu<\lambda<5/8 ,
+\]
+where $C$ is from \eqref{can}, increased if necessary. Uniformly
+$\log N=s/2+O(\log M)$ and
+$X\le L(\phi_d(t))\le(1+o(1))X$.
+Here $\log n'=(1/2+o(1))s$ and $\vartheta(z)=o(s)$.
+When $s\le M^3$, every $p\mid bc$ is greater than five and
+$v_p(d)\le\log z/\log p=O(\log M)$ if $p\le z$, and at most one
+otherwise. Thus $\mathcal L=0$ for large $M$. When $s>M^3$ the
+general $\mathcal L=O(M^2)$ is $o(s)$. In either range the last
+fraction in \eqref{trackR} is nonnegative for large $M$.
+
+Use \eqref{SE}, \eqref{initialgain}, \eqref{trackG} and
+\eqref{trackR}. The multiplier contributes
+$6\log d\ge3s-O(\log M)$ uniformly in the level. We may replace
+$6/\beta_m$ by $6+O(1/M)$ on the initial lower bounds alone.
+There are at least $\exp((\lambda/2-o(1))s)$ multipliers per
+initial triple. By Lemma~\ref{collisions} the total count loses
+at most a factor $O(M^2)$, absorbed by the strict margin in
+$\lambda/2>\nu$.
+
+For $s\le\sqrt M$ the factor $X^\nu$ is absorbed by the $o(1)$
+in each counting exponent. Use only $d=2^j5^k$. The two primes
+were charged in advance, so Lemma~\ref{local} and
+\eqref{localsub} directly yield $S_m(P';W)\ge S_m^0(W)+\beta_m\log d$.
+When $X/M^2\to\infty$, use \eqref{rounding} with $Z=\log N$
+as above. For the general interval use doubling alone. On a
+sorted input $a>b$ the degree-four identity is
+\begin{equation}\label{doubling}
+                 b(2a+b)^3+(a+b)(a-b)^3=a(a+2b)^3 .
+\end{equation}
+It is the map induced by $[-2]$ up to permutation, by the
+tangent formula, as in \cite{Endpoint}. Since $3\mid abc$
+the output is primitive. Indeed a common prime of the two
+summands could only divide $2a+b$ and $a-b$, forcing that prime
+to be $3$ and contradicting $3\mid abc$. The output sum is
+at most $8c^4$. Stop at the first $j$ with $\log(2c_j)\ge X$.
+Such a step exists by \eqref{can} and is positive by the initial
+height bounds. Then $\log(2c_j)<4X$ and $6\log d\ge3s-O(\log M)$.
+Lemma~\ref{collisions} again costs only $O(M^2)$ in multiplicity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{smallplus}]
+If $1/\delta\ge M^2\log M$, take $X=1/\delta$ and
+$\kappa=1-\eta$ in the narrow interval of Theorem~\ref{shell}.
+Here $M/S\to0$, $A_*\sim M/\log M$ and $\delta L\le1+o(1)$.
+Since $B\ge c/2$, \eqref{height} gives
+$\log\mathcal H_m\le-\beta_m E_m(R^+)/6+O(1)$.
+Keep $\beta_m$ exact on the $\log X$ term and use
+$\beta_m=1+O(1/M)$ on the initial term.
+
+Otherwise $\log(1/\delta)=o(A_*)$. To see this, pass to a
+subsequence with $M/S$ tending to a finite or infinite limit.
+In the first case $A_*\gg M/\log M$ and $\log(1/\delta)=O(\log M)$.
+In the second $A_*\sim eS/\log S$ and $\log(1/\delta)\sim\log S$.
+Thus Theorem~\ref{joint} absorbs both additional terms.
+Finally for $\delta=0$ start with any sufficiently large fixed
+triple with $3\mid abc$, so $h_*>0$, and iterate doubling. Charge
+$2$ once and use \eqref{localsub} elsewhere. The saving grows by
+at least $\beta_m j\log2-O(1)$ uniformly, and $\beta_m\ge1/4$.
+\end{proof}
+
+\subsection*{A fixed cubic twist}
+For comparison, start from one fixed sufficiently large triple
+with $3\mid abc$. Use the same large-$s$ argument, charging every
+initial prime once. In \eqref{trackR} one may lose $O(1)$ for
+these primes. The additional numerator there is
+$(3/2-o(1))s$. Thus for every $\nu<5/16$ with $\nu>0$ there
+are at least $X^\nu$ triples in $X\le L\le(1+o(1))X$ satisfying
+simultaneously
+\[
+ E_m(R^+)\ge 3\log X+\frac{(9-o(1))\log X}{m-3}-O(1)
+                                      \qquad (m\ge6).
+\]
+All their products lie in the same class modulo rational cubes.
+The estimate concerns a single multiplication orbit. The
+higher-rank constructions in \cite{Rank} give larger coefficients
+at several fixed levels without that restriction.
+
+\subsection*{Two explicit checks on the elliptic maps}
+For comparison with \eqref{doubling}, the following degree-25
+identity illustrates \cite[\S4, (43)]{Vid}. Let $F,G$ have the
+following coefficients in descending powers of $a$ as homogeneous
+forms of degree eight in $a,b$:
+\[
+\begin{aligned}
+ F&=(1,25,40,-65,-275,-305,-125,-20,-5),\\
+ G&=(1,-17,-107,-164,-155,-164,-107,-17,1).
+\end{aligned}
+\]
+Then $aF(a,b)^3+bF(b,a)^3=(a+b)G(a,b)^3$ by expansion.
+For $f=F(t,1),g=F(1,t)$ an integral certificate is $uf+vg=3^{11}$
+with degree-seven polynomials given in descending order by
+{\small\[
+\begin{aligned}
+u&=(40075,130550,909675,1783525,984275,-23400,-221825,-50215),\\
+v&=(8015,194425,177210,-629875,-1720895,-1242630,-265225,-73928).
+\end{aligned}
+\]}
+In particular the two polynomials cannot have a common root in
+characteristic other than three. The ratios
+\[
+       \frac{t(2-t)^3}{(2t-1)^3},\qquad
+       \frac{tF(t,1-t)^3}{G(t,1-t)^3}
+\]
+are injective on $3\mathbb Z_3$. In fact each is an isometry
+there. For a map $t f_1(t)/g_1(t)$ with integral coefficients and
+unit constant terms in $f_1,g_1$, cross multiplication at $t,t'$
+and division by $t-t'$ gives a polynomial congruent to
+$f_1(0)g_1(0)$ modulo three. The denominator factors are also units.
+This direct check is independent of Lemma~\ref{collisions}.
+
+\section{Common indices of elliptic divisibility sequences}\label{sec:denom}
+
+For a minimal integral Weierstrass equation of an elliptic curve
+$E/\mathbb Q$ and a nontorsion point $P\in E(\mathbb Q)$, write
+\[
+             x([n]P)=A_n(P)/B_n(P)^2,\quad
+             B_n(P)>0,\qquad \gcd(A_n(P),B_n(P))=1 .
+\]
+Silverman and Stange \cite[Lemmas~4--5 and Theorem~15]{SS}
+describe divisibility by the index in a single sequence.
+Gottschlich \cite[Theorems~1.1 and~1.5]{Got} gives upper bounds
+for the number of such indices. Kim \cite{Kim} considers a fixed
+value of $\gcd(n,B_n)$. We ask instead for a single set of
+indices working for many sequences, with an extra factor $\rad n$.
+
+The analytic construction has antecedents. Alba Gonz\'alez, Luca,
+Pomerance and Shparlinski \cite[\S5]{Alba} use smooth values of
+$p^2-1$ for indices common to Lucas sequences. Kalmynin
+\cite{Kalmynin} uses subsets of shifted primes and small prime
+powers for Nov\'ak--Carmichael numbers. Wright \cite[\S\S2--3]{Wright}
+uses inert primes on several CM curves with $p+1\mid n+1$.
+Here $p+1\mid n/p$ at the selected large primes. A separate argument
+at the small primes is needed to keep the entire index in the
+divisibility statement.
+
+\begin{theorem}\label{eds}
+Fix finitely many elliptic curves $E_i/\mathbb Q$ with complex
+multiplication, each having a nonzero rational torsion point.
+There are finite-index subgroups $\Gamma_i\subset E_i(\mathbb Q)$
+and an integer $h\ge1$ depending only on the curves with the following
+property. For every fixed $0<\lambda<5/8$ and all sufficiently
+large $N$, at least $N^\lambda$ integers
+\[
+          N\le n\le(1+o(1))N,\qquad \rad n\ge n^{1-o(1)}
+\]
+satisfy simultaneously for every $i$ and every nontorsion point
+in the indicated group
+\[
+ \begin{array}{ll}
+ n\rad n\mid B_n(P) & (P\in\Gamma_i),\\
+ n\rad n\mid h B_n(P) & (P\in E_i(\mathbb Q)).
+ \end{array}
+\]
+Any common multiple of the local quotient exponents specified below is suitable for $h$.
+\end{theorem}
+\begin{proof}
+Take $F$ divisible by the absolute discriminants of all the CM
+fields. For each curve choose a rational torsion point of order
+$r_i>1$. Take a finite set $S$ containing $2,3,5$, all bad primes,
+and the primes dividing $F\prod_i r_i$. For $p\in S$ let
+$E_{i,1}(\mathbb Q_p)$ be the formal kernel of the minimal model.
+This is an open subgroup of finite index by compactness. Let $h$
+be a common multiple of the exponents of the finite quotients
+$E_i(\mathbb Q_p)/E_{i,1}(\mathbb Q_p)$ for all $i$ and $p\in S$,
+and take $\Gamma_i$ to be the rational points lying in all these
+kernels for that curve.
+
+Apply Lemma~\ref{manyd} with $C_0=h\prod_i r_i$ and $l_1=2,l_2=3$.
+Call the resulting multiplier $n$, and its squarefree part above
+$z$ the integer $n_1$. Then $\log n_1\sim\log n$. At $p\mid n$
+outside $S$ we claim
+\[
+              \#E_i(\mathbb F_p)\mid n/p^{v_p(n)} .
+\]
+For $p\le z$ the order is $r_i b$ by injectivity on prime-to-$p$
+torsion. Hasse gives $b\le(\sqrt p+1)^2/2<p$ for $p\ge7$.
+Thus $b\mid J_z$ and neither $b$ nor $r_i$ is divisible by $p$.
+For $p\mid n_1$ we have $p\equiv-1\bmod F$, hence $p$ is inert in
+each imaginary quadratic CM field, whose quadratic character is
+odd. At such good primes $a_p=0$ by the CM reduction theorem
+\cite[Ch.~II]{Advanced}. Equivalently, Frobenius interchanges
+the two eigenspaces of the CM field on the rational Tate module
+after extending scalars, so its trace is zero. The order $p+1$
+divides $J_z$ by construction. This proves the claim.
+
+Write $e=v_p(n)>0$. At a prime outside $S$ the claim puts
+$[n/p^e]P$ into the formal kernel for every nontorsion rational $P$.
+There the parameter $-x/y$ has valuation at least one, and
+each multiplication by $p$ increases it by at least one.
+The parameter valuation at $[n]P$ equals $v_p(B_n(P))$ by
+the minimal equation, giving $v_p(B_n(P))\ge1+e$.
+At a prime in $S$ the same estimate holds for $P\in\Gamma_i$.
+For arbitrary nontorsion $P$ start instead with $[h]P$ in the kernel
+and use $h\mid n$, giving $v_p(B_n(P))\ge1+e-v_p(h)$.
+Combining the estimates proves both assertions.
+\end{proof}
+
+In particular, fixing any nonempty finite collection of nontorsion
+points on the indicated curves gives a common denominator divisor
+of size at least $n^{2-o(1)}$ along the same indices. The exponent
+here refers to the index. The individual denominators can be
+much larger.
+
+\subsection*{Indices independent of the curve}
+If the curve itself is allowed to vary, it is useful to remove
+bad primes individually. Write $N_E$ for the conductor of $E$.
+For squarefree $b$ put $b_E=b/\gcd(b,N_E)$.
+
+\begin{corollary}[All rational CM curves]\label{torsionfree}
+Fix $0<\lambda<5/8$ and $0<\gamma<8/3$. For all sufficiently
+large $N$ there are at least $N^\lambda$ integers
+$n\in[N,(1+o(1))N]$, each with a squarefree divisor
+$b=n^{1-o(1)}$, such that
+\begin{equation}\label{universal}
+                       b_E^2\mid B_n(P)
+\end{equation}
+for every CM elliptic curve $E/\mathbb Q$ and every nontorsion
+$P\in E(\mathbb Q)$. In particular the same $b^2$ works on all
+these curves of conductor at most $(\log N)^\gamma$.
+\end{corollary}
+\begin{proof}
+There are only finitely many possible CM fields. Indeed the
+singular modulus of a rational CM curve is rational, so the
+endomorphism order has class number one by complex multiplication
+\cite[Ch.~II]{Advanced}. Its class group maps onto the class
+group of the maximal order. Finiteness now follows from the
+class-number-one theorem \cite{Stark}.
+Take $F$ divisible by the absolute discriminants of all these
+fields. In Lemma~\ref{manyd} choose $C_0=1$ and
+$\max(2,\gamma)<\alpha<8/3$ with $1-1/\alpha>\lambda$.
+Keep only the squarefree part $b=n_1$ above $z$.
+Every prime in $b$ exceeds $(\log N)^\gamma$ for large $N$.
+At all such primes of good reduction the inert-prime argument
+of Theorem~\ref{eds} applies, regardless of rational torsion.
+The two assertions follow.
+\end{proof}
+
+\begin{theorem}[Curves with rational two-torsion]\label{two}
+Put $\varphi_0=(1+\sqrt5)/2$. For every $0<\tau<\log\varphi_0$
+and all sufficiently large $N$ at least
+\[
+              \exp\left(\tau\,\frac{\log N}{\log\log N}\right)
+\]
+integers $n\in[N,(1+o(1))N]$ have a squarefree divisor
+$b=n^{1-o(1)}$ satisfying \eqref{universal} simultaneously for
+all elliptic curves over $\mathbb Q$ with a rational point of
+order two and all their nontorsion rational points.
+In particular, for every primitive triple $a_0+b_0=c_0$ and every
+nontorsion rational point $P$ on its Frey curve
+$y^2=x(x-a_0)(x+b_0)$ one has
+\[
+       \left(\frac{b}{\gcd(b,2a_0b_0c_0)}\right)^2\mid B_n(P).
+\]
+Here $B_n$ is always taken on a minimal equation.
+\end{theorem}
+\begin{proof}
+Set $t=\varphi_0^{-2}$ and choose small fixed $\epsilon,\delta>0$.
+With $U=\log N$, put
+\[
+ z=\frac{(1-\epsilon)U}{1+t(1-\delta)},\qquad
+ \mathcal P_1=\{p\text{ prime}:z<p\le(2-\delta)z\}.
+\]
+Take $D=2J_z$. From the $r=|\mathcal P_1|$ primes choose any
+$\lfloor tr\rfloor$, with product $w$. Uniformly in the choice,
+\[
+  r\sim(1-\delta)z/\log z,\qquad
+  \log(Dw)=(1+t(1-\delta)+o(1))z=(1-\epsilon+o(1))U .
+\]
+Use \eqref{rounding} with $2,3$ to reach
+$n=Dw2^j3^k\in[N,(1+o(1))N]$. To make the loss in $b$ tend to zero,
+take $\epsilon\to0$ sufficiently slowly, as detailed below.
+Put $b$ equal to the product of the distinct primes above five in
+$Dw$. The prime number theorem gives
+$\log b=(1-\epsilon+o(1))U$. For each $p\mid b$ of good reduction
+the order is $2b_p$ and
+\[
+             b_p\le(\sqrt p+1)^2/2<\min(p,z)
+\]
+for large $z$, using $p\ge7$ and $p\le(2-\delta)z$.
+Thus $2b_p\mid n/p^{v_p(n)}$. The local argument of
+Theorem~\ref{eds} gives \eqref{universal}. The Frey equation has
+full rational two-torsion and discriminant $16(a_0b_0c_0)^2$,
+so only primes dividing $2a_0b_0c_0$ need be removed.
+
+The primes above $z$ recover the choice. By Stirling's formula
+the logarithm of the count, divided by $U/\log U$, is at least
+\[
+           \frac{(1-\epsilon)(1-\delta)h_2(t)}
+                   {1+t(1-\delta)}-o(1).
+\]
+As $\epsilon,\delta\downarrow0$ this tends to
+$h_2(t)/(1+t)=\log\varphi_0$, since $1-t=\varphi_0^{-1}$.
+Fix $\delta$ small enough for a strict margin at $\epsilon=0$.
+For each successive fixed $\epsilon=1/j$ with $j$ sufficiently
+large choose an increasing threshold on $N$ beyond which the count
+exceeds the prescribed bound, the relative overshoot is below $1/j$
+and $\log b/U\ge1-2/j$. Using these thresholds in succession proves
+the asserted uniform limit.
+\end{proof}
+
+\subsection*{A common divisor on two different curves}
+Consider the minimal equations and points
+\[
+ \begin{array}{lll}
+ E_1:\ y^2=x^3-25x,&P_1=(-4,6),&j(E_1)=1728,\\
+ E_2:\ y^2=x^3+8,&P_2=(1,3),&j(E_2)=0 .
+ \end{array}
+\]
+Minimality follows since all discriminant valuations are below
+twelve. The doubled abscissas $1681/144$ and $-7/4$ are nonintegral,
+so both points are nontorsion by Nagell--Lutz. Take $Q_i=[30]P_i$.
+Rational addition gives
+\[
+       (v_2,v_3,v_5)(B_{30}(P_1))=(2,2,1),\qquad
+       (v_2,v_3,v_5)(B_{30}(P_2))=(1,1,2).
+\]
+Thus both $Q_i$ lie in the three formal kernels. At $11,23,59$
+the two curves have orders $12,24,60$, respectively, all dividing
+$120$. For $n=120\cdot11\cdot23\cdot59=1\,791\,240$ the local
+argument proves
+\[
+ 802\,135\,184\,400=n\rad n\ \mid\
+             \gcd\big(B_n(Q_1),B_n(Q_2)\big).
+\]
+The script \texttt{indices.py} verifies the two small denominators
+at the specified primes and the six group orders. This avoids
+forming the coordinates at index $30n$.
+
+\subsection*{Scope and checks}
+Theorem~\ref{main} controls a range of growing levels. The constructions here do not give an infinite upper limit for $E_m(R)/\log\log c$ at any single fixed level. Corollary~\ref{constant} still permits logarithmic estimates with arbitrarily large level-dependent constants. Theorem~\ref{perturb} varies $m$ and the perturbation together. It is compatible with the Northcott property for every fixed $m$ and positive perturbation. No upper bound on ordinary excess or on elliptic ranks follows here.
+
+The accompanying Lean development checks the height, weighted costs,
+uncapped residue formula, charge estimates, finite probability
+identities and the arithmetic implication used in
+Proposition~\ref{frompack}. It also proves \eqref{doubling},
+\eqref{localsub}, the scaled versions of \eqref{newgain} and the
+two explicit injectivity statements on $3\mathbb Z_3$. The general
+elliptic construction, the analytic estimates, the multiplicity
+argument and Theorem~\ref{eds} have written proofs only. The accompanying \texttt{constants.py} verifies \eqref{numeric}
+and \eqref{diagonal-rate} for all four choices and the example by rational arithmetic. To bound $\log x$ for $1\le x\le 2$ put $z=(x-1)/(x+1)$ and sum $2\sum_{j=0}^{19}z^{2j+1}/(2j+1)$. The omitted tail lies in $[0,2z^{41}/(41(1-z^2))]$. Division by powers of two reduces other positive arguments above one to this interval. The script also compares the direct costs for the example at the integer levels from 12 to 1000. The script \texttt{cubic.py} checks polynomial
+identities by exact interpolation, including the B\'ezout certificate,
+and tests 28,521 triples for each of the two maps.
+The script \texttt{multiplier.py} checks 1,932 multiples with
+rational arithmetic on $Y^2-KY=X^3$ for $K=-abc$, with starting
+point $(-ab,-a^2b)$ and ordinate ratio $Y/K$. It also checks group
+orders for 184 twist classes at primes through 500 other than three
+and tests 347,650 local gain inequalities. These finite checks
+do not certify the asymptotic results.
+
+
+\par\smallskip\noindent
+The \href{https://github.com/tommac/abc-moving-levels/tree/8c16bafad8813600951a94177b014acfdabf1fec}{verification repository}
+contains the replay scripts and Lean sources at commit
+\texttt{8c16bafad881}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Alba} J.~J. Alba Gonz\'alez, F. Luca, C. Pomerance and I.~E. Shparlinski, \emph{On numbers $n$ dividing the $n$th term of a linear recurrence}, \href{https://doi.org/10.1017/S0013091510001355}{doi:10.1017/S0013091510001355}. \href{https://arxiv.org/abs/1010.4544v2}{arXiv:1010.4544v2}.
+\bibitem{Br} C.~Bright, \emph{A new lower bound in the $abc$ conjecture}, Canad. Math. Bull. \textbf{67} (2024), 369--378. \href{https://doi.org/10.4153/S0008439523000784}{doi:10.4153/S0008439523000784}.
+\bibitem{Da} S.~R. Dahmen, \emph{Lower bounds for numbers of ABC-hits}, J. Number Theory \textbf{128} (2008), 1864--1873. \href{https://doi.org/10.1016/j.jnt.2007.06.009}{doi:10.1016/j.jnt.2007.06.009}.
+\bibitem{Got} A. Gottschlich, \href{https://nyjm.albany.edu/j/2012/18-23.html}{\emph{On positive integers $n$ dividing the $n$th term of an elliptic divisibility sequence}}, New York J. Math. \textbf{18} (2012), 409--420.
+\bibitem{Hosking} J. R. M. Hosking, \emph{Distributions with maximum entropy subject to constraints on their L-moments or expected order statistics}, J. Statist. Plann. Inference \textbf{137} (2007), 2870--2891. \href{https://doi.org/10.1016/j.jspi.2006.10.010}{doi:10.1016/j.jspi.2006.10.010}.
+\bibitem{Kalmynin} A. Kalmynin, \emph{Nov\'ak--Carmichael numbers and shifted primes without large prime factors}, \href{https://arxiv.org/abs/1706.07343v1}{arXiv:1706.07343v1}.
+\bibitem{Kim} S. Kim, \emph{The density of the terms in an elliptic divisibility sequence having a fixed G.C.D. with their indices}, \href{https://doi.org/10.1016/j.jnt.2019.06.014}{doi:10.1016/j.jnt.2019.06.014}. \href{https://arxiv.org/abs/1708.08357v1}{arXiv:1708.08357v1}.
+\bibitem{Lichtman} J.~D. Lichtman, \emph{Primes in arithmetic progressions to large moduli, and shifted primes without large prime factors}, \href{https://arxiv.org/abs/2211.09641v1}{arXiv:2211.09641v1}.
+\bibitem{Endpoint} T.~Maciejewski, \href{https://certxiv.org/abs/certxiv:2612.00105v1}{Logarithmic endpoint obstructions for two weighted radicals in the $abc$ conjecture}, certXiv:2612.00105v1.
+\bibitem{Rank} T.~Maciejewski, \href{https://certxiv.org/abs/certxiv:2612.00116v1}{Elliptic ranks, Wieferich primes and the error term for weighted $abc$ radicals}, certXiv:2612.00116v1.
+\bibitem{Maynard} J. Maynard, \emph{Primes in arithmetic progressions to large moduli II: Well-factorable estimates}, \href{https://doi.org/10.1090/memo/1543}{doi:10.1090/memo/1543}. \href{https://arxiv.org/abs/2006.07088v1}{arXiv:2006.07088v1}.
+\bibitem{NX} B.~Nasserden and S.~Y. Xiao, \emph{Heights and quantitative arithmetic on stacky curves}, Canad. J. Math. \textbf{77} (2025), 481--534. \href{https://doi.org/10.4153/S0008414X24000075}{doi:10.4153/S0008414X24000075}. \href{https://arxiv.org/abs/2108.04411v1}{arXiv:2108.04411v1}.
+\bibitem{Pascadi} A. Pascadi, \emph{On the exponents of distribution of primes and smooth numbers}, \href{https://arxiv.org/abs/2505.00653v2}{arXiv:2505.00653v2}.
+\bibitem{Sil} J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves}, second ed., Graduate Texts in Mathematics 106, Springer, 2009. \href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+\bibitem{Advanced} J.~H. Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Graduate Texts in Mathematics 151, Springer, 1994. \href{https://doi.org/10.1007/978-1-4612-0851-8}{doi:10.1007/978-1-4612-0851-8}.
+\bibitem{SS} J.~H. Silverman and K.~E. Stange, \emph{Terms in elliptic divisibility sequences divisible by their indices}, Acta Arith. \textbf{146} (2011), 355--378. \href{https://doi.org/10.4064/aa146-4-4}{doi:10.4064/aa146-4-4}. \href{https://arxiv.org/abs/1001.5303v1}{arXiv:1001.5303v1}.
+\bibitem{Stark} H.~M. Stark, \emph{A complete determination of the complex quadratic fields of class-number one}, Michigan Math. J. \textbf{14} (1967), 1--27. \href{https://doi.org/10.1307/mmj/1028999653}{doi:10.1307/mmj/1028999653}.
+\bibitem{ST} C.~L. Stewart and R.~Tijdeman, \emph{On the Oesterl\'e--Masser conjecture}, Monatsh. Math. \textbf{102} (1986), 251--257. \href{https://doi.org/10.1007/BF01294603}{doi:10.1007/BF01294603}.
+\bibitem{vF} M.~van Frankenhuysen, \emph{A lower bound in the $abc$ conjecture}, J. Number Theory \textbf{82} (2000), 91--95. \href{https://doi.org/10.1006/jnth.1999.2484}{doi:10.1006/jnth.1999.2484}.
+\bibitem{Vid} R. Vid\=unas, \emph{Transformations of hypergeometric elliptic integrals}, \href{https://arxiv.org/abs/0811.4641v1}{arXiv:0811.4641v1}.
+\bibitem{Wright} T. Wright, \emph{There are infinitely many elliptic Carmichael numbers}, \href{https://doi.org/10.1112/blms.12185}{doi:10.1112/blms.12185}. \href{https://arxiv.org/abs/1609.00231v1}{arXiv:1609.00231v1}.
+\end{thebibliography}
+\end{document}

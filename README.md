@@ -1,14 +1,16 @@
 # Moving levels in weighted abc inequalities
 
-**Verification materials for [certXiv.org](https://certxiv.org/)** · Tom Maciejewski
+**[Published in certXiv.org](https://certxiv.org/abs/certxiv:2612.00122v1)** · certxiv:2612.00122v1 · 2026-12-17
 
-This repository supplies reproducible checks for a manuscript prepared for certXiv. Publication is pending.
+Tom Maciejewski · [Linked PDF](article.pdf) · [LaTeX source](article.tex) · [Original verification snapshot](https://github.com/tommac/abc-moving-levels/tree/8c16bafad8813600951a94177b014acfdabf1fec)
+
+certXiv reports TCB-2 for the article. The Python replay passed at TCB-2 and the separate Lean kernel replay passed at TCB-0. The edition lists 15 verified declarations. The Lean proofs cover supporting results. The main theorems also rely on written arguments.
 
 The same coprime triples give large errors in weighted prime estimates at every level above a threshold that grows with the triple. The argument bounds the constants that such estimates would require and leaves the abc conjecture open.
 
 ## What was verified
 
-The Lean project contains 53 supporting theorems. Its local build, axiom report and kernel replay are recorded in [verified.log](lean/verified.log). The main theorems use additional written arguments. The finite checks below cover selected computations. No journal verification or independent peer review is claimed.
+The Lean project contains 53 supporting theorems. Its local build, axiom report and kernel replay are recorded in [verified.log](lean/verified.log). The main theorems use additional written arguments. The finite checks below cover selected computations. See the article for current journal checks and the scope of individual claims.
 
 Run with Python 3.9 or later using only the standard library.
 
@@ -49,3 +51,9 @@ The Lean modules check height inequalities, the residue and gcd costs, uncapped 
 The direct argument gives 4√e for ordinary excess and 3e for the normalized gcd cost. The paper builds on [the earlier endpoint article](https://certxiv.org/abs/certxiv:2612.00105v1) and [the rank and Wieferich article](https://certxiv.org/abs/certxiv:2612.00116v1).
 
 The height module adapts Tom Maciejewski’s earlier [Height/Frey.lean](https://github.com/tommac/abc-height-thresholds) under CC BY 4.0. It uses a new namespace and extracts the height calculation.
+
+## Suggested citation
+
+Tom Maciejewski. “[Moving levels in weighted abc inequalities](https://certxiv.org/abs/certxiv:2612.00122v1).” *certXiv*, 2026, certxiv:2612.00122v1. [BibTeX](citation.bib)
+
+The distribution PDF adds a clickable edition link on page one. The archived edition at certXiv preserves the original submission. The mathematical text is identical.
