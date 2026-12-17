@@ -1,0 +1,59 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [2000/2002] Built MovingABC.Transfer (1.3s)
+✔ [2001/2002] Built MovingABC (824ms)
+Build completed successfully (2002 jobs).
+'MovingABC.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.residue_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.tame_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.residue_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.cost_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.valuation_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.scale_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.cost_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.cost_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.residue_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.close_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.charge_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.chargeG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.chargeR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.threshold_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.threshold_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.crossing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.uniform_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.conditional_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.cell_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.logFact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.quad' depends on axioms: [propext]
+'MovingABC.noOddCancellation' depends on axioms: [propext, Quot.sound]
+'MovingABC.jNum' depends on axioms: [propext]
+'MovingABC.jDen' depends on axioms: [propext]
+'MovingABC.cancellation' depends on axioms: [propext, Quot.sound]
+'MovingABC.jHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.heightBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.overrun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.residue_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.residue_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.overrun_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.chargeR_uncapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.errorR_uncapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.support_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.ordinary_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.ordinary_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.error_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.transfer_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay of MovingABC
+replaying MovingABC.Counting
+replaying MovingABC.Overrun
+replaying MovingABC.Arithmetic
+replaying MovingABC.Transfer
+replaying MovingABC.Charge
+replaying MovingABC.Height
+replaying MovingABC
+Build, axiom report and kernel replay completed.

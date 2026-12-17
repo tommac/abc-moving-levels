@@ -1,0 +1,6 @@
+C=97/25, alpha=3/4. F < 128671/100000, gamma=3/10000, saving=9/5000.
+C=39/10, alpha=3/4. F < 127671/100000, gamma=1/250, saving=3/125.
+C=4, alpha=3/4. F < 122849/100000, gamma=11/500, saving=33/250.
+C=7, alpha=1. F < 8117/20000, gamma=297/1000, saving=891/500.
+Example 1677826 + 13839609375 = 13841287201. Uniform lower bound > 16. Decimal approximation 16.091022829.
+Direct residue comparisons passed at all 989 levels from 12 through 1000.

@@ -1,0 +1,42 @@
+# Moving levels in weighted abc inequalities
+
+**Verification materials for [certXiv.org](https://certxiv.org/)** · Tom Maciejewski
+
+This repository supplies reproducible checks for a manuscript prepared for certXiv. Publication is pending.
+
+The same coprime triples give large errors in weighted prime estimates at every level above a threshold that grows with the triple. The argument bounds the constants that such estimates would require and leaves the abc conjecture open.
+
+## What was verified
+
+The Lean project contains 35 supporting theorems. Its local build, axiom report and kernel replay are recorded in [verified.log](lean/verified.log). The main theorems use additional written arguments. The finite checks below cover selected computations. No journal verification or independent peer review is claimed.
+
+Run with Python 3.9 or later using only the standard library.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS
+python3 -I -B constants.py
+~~~
+
+To reproduce the Lean checks, install elan and use the pinned Lean 4.35.0 toolchain and mathlib revision. The initial dependency download needs a network connection.
+
+~~~sh
+cd lean
+lake exe cache get
+./verify.sh
+~~~
+
+## Arithmetic replay
+
+```sh
+python3 constants.py
+```
+
+The script uses rational inequalities for the logarithms, the four bounds in the table, and all 989 direct residue comparisons from m = 12 through 1,000 on the example in §2. Only the printed approximation uses floating point. See arithmetic.log.
+
+## Proof map and checks
+
+The Lean modules check height inequalities, the residue and gcd costs, uncapped arithmetic, finite probability identities and the finite transfer inequality in Proposition 4.3. The entropy and conditional sampling, the halving inequality of Lemma 3.1, the asymptotic calculations and the joint limit in Theorem 1.5 are written. The Lean directory has a module guide.
+
+The direct argument gives 4√e for ordinary excess and 3e for the normalized gcd cost. The paper builds on [the earlier endpoint article](https://certxiv.org/abs/certxiv:2612.00105v1) and [the rank and Wieferich article](https://certxiv.org/abs/certxiv:2612.00116v1).
+
+The height module adapts Tom Maciejewski’s earlier [Height/Frey.lean](https://github.com/tommac/abc-height-thresholds) under CC BY 4.0. It uses a new namespace and extracts the height calculation.
