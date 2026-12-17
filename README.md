@@ -17,6 +17,7 @@ shasum -a 256 -c SHA256SUMS
 python3 -I -B constants.py
 python3 -I -B cubic.py
 python3 -I -B multiplier.py
+python3 -I -B indices.py
 ~~~
 
 To reproduce the Lean checks, install elan and use the pinned Lean 4.35.0 toolchain and mathlib revision. The initial dependency download needs a network connection.
@@ -38,6 +39,8 @@ The script uses rational inequalities for the logarithms, the four bounds in the
 The script `cubic.py` certifies both polynomial transformations and symmetries by exact interpolation, verifies the integral Bézout identity and tests 28,521 unordered triples for each transformation. The script checks the two cost estimates at levels 4 through 100. Its output is in [cubic.log](cubic.log).
 
 The script `multiplier.py` checks 1,932 multiples on cubic twists with exact rational arithmetic, all 184 twist classes at primes through 500 other than 3, and 347,650 local gain cases. It also lists a sample of shifted primes. See [multiplier.log](multiplier.log). It tests finite examples of the general construction.
+
+The script `indices.py` checks the local data for a common denominator divisor on two elliptic curves with complex multiplication. It verifies the small-index denominators and finite group orders used in the example, without constructing the large final coordinates. See [indices.log](indices.log).
 
 ## Proof map and checks
 
