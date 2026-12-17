@@ -1,0 +1,4 @@
+Both sum identities, both symmetries, derivatives, Bezout and rational-root tests passed.
+Degree 4 distinct images from admissible unordered triples through c=500: 28521
+Degree 25 distinct images from admissible unordered triples through c=500: 28521
+Cubic cost inequalities passed for 4 <= m <= 100, 0 <= v,t < 2m.

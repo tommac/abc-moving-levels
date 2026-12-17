@@ -6,6 +6,14 @@
     {
       "run": "constants.py",
       "timeout_seconds": 60
+    },
+    {
+      "run": "cubic.py",
+      "timeout_seconds": 60
+    },
+    {
+      "run": "multiplier.py",
+      "timeout_seconds": 60
     }
   ]
 }

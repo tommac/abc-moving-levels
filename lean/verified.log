@@ -1,7 +1,15 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-✔ [2000/2002] Built MovingABC.Transfer (1.3s)
-✔ [2001/2002] Built MovingABC (824ms)
-Build completed successfully (2002 jobs).
+✔ [2187/2197] Built MovingABC.Injection (2.4s)
+✔ [2188/2197] Built MovingABC.Height (2.7s)
+✔ [2189/2197] Built MovingABC.Arithmetic (1.3s)
+✔ [2190/2197] Built MovingABC.Counting (1.3s)
+✔ [2191/2197] Built MovingABC.Propagation (1.3s)
+✔ [2192/2197] Built MovingABC.Charge (1.4s)
+✔ [2193/2197] Built MovingABC.Gains (1.3s)
+✔ [2194/2197] Built MovingABC.Overrun (1.3s)
+✔ [2195/2197] Built MovingABC.Transfer (1.2s)
+✔ [2196/2197] Built MovingABC (959ms)
+Build completed successfully (2197 jobs).
 'MovingABC.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MovingABC.tame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MovingABC.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,10 +56,37 @@ Build completed successfully (2002 jobs).
 'MovingABC.ordinary_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MovingABC.error_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MovingABC.transfer_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.cubic_sum' depends on axioms: [propext, Quot.sound]
+'MovingABC.cubic_product' depends on axioms: [propext, Quot.sound]
+'MovingABC.residue_completion' depends on axioms: [propext]
+'MovingABC.residue_cubic_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.tame_cubic_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.residue_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.tame_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.zeroDisc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.discRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.disc_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.disc_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.disc_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.disc_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.disc_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.fiveFormF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.fiveFormG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.phiTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.phiFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.phiTwo_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.phiFive_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.residue_gain_scaled' depends on axioms: [propext, Quot.sound]
+'MovingABC.residue_full_gain_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingABC.tame_gain_scaled' depends on axioms: [propext, Quot.sound]
+'MovingABC.residue_overlap_gain_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
 Kernel replay of MovingABC
 replaying MovingABC.Counting
 replaying MovingABC.Overrun
 replaying MovingABC.Arithmetic
+replaying MovingABC.Injection
+replaying MovingABC.Propagation
+replaying MovingABC.Gains
 replaying MovingABC.Transfer
 replaying MovingABC.Charge
 replaying MovingABC.Height

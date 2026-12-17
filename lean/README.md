@@ -2,7 +2,7 @@
 
 These files prove finite components of the manuscript, with Lean and mathlib
 v4.35.0. They include an extension of the residue charge to arbitrary levels.
-The project contains 35 named theorems and 11 definitions.
+The project contains 53 named theorems and 17 definitions.
 
 ## The strongest arithmetic statement
 
@@ -36,8 +36,11 @@ This does not on its own improve any asymptotic constant.
 - `MovingABC/Transfer.lean` proves the finite inequality behind Proposition
   4.3, including arbitrary omissions and a lower bound valid for every
   level m ≥ M. It checks the polynomial identity for the limiting coefficient.
+- `MovingABC/Propagation.lean` verifies the degree-four polynomial identities and the two prime-by-prime cost estimates for multiplication by a cube, with the divisibility hypothesis on the gcd level.
+- `MovingABC/Injection.lean` proves a p-adic isometry for integral polynomial quotients on the zero residue disc and injectivity for the two explicit examples at 3.
+- `MovingABC/Gains.lean` gives scaled local gains for new primes and a bound for primes already charged at the linear rate.
 
-The construction of many primitive pairs, identification of the conditional
+The general elliptic maps, the degree-25 polynomial identity, the global multiplicity bound, height targeting, the construction of many primitive pairs, identification of the conditional
 model, entropy estimates, conditional sampling, multiscale covering, infinite sums, prime number
 asymptotics and limiting arguments are outside these proofs. Neither the
 main asymptotic theorem nor the abc conjecture is formalized.
